@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Impressum – JetCore (Inh. Jan Trauernicht-Isibor), Angaben gemäß § 5 DDG." />
+  <meta name="theme-color" content="#060a0e" />
+  <title>Impressum – JetCore</title>
+
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='112' fill='%2312151b'/%3E%3Cg fill='%23FFFFFF'%3E%3Cpath d='M 256 68 L 308 194 L 284.6 217.5 A 48 48 0 0 0 227.4 217.5 L 204 194 Z'/%3E%3Cpath d='M 217.5 227.4 L 192 202 L 116 286 L 116 356 L 192 310 L 217.5 284.6 A 48 48 0 0 1 217.5 227.4 Z'/%3E%3Cpath d='M 294.5 227.4 L 320 202 L 396 286 L 396 356 L 320 310 L 294.5 284.6 A 48 48 0 0 0 294.5 227.4 Z'/%3E%3Cpath d='M 227.4 294.5 L 204 318 L 256 396 L 308 318 L 284.6 294.5 A 48 48 0 0 1 227.4 294.5 Z'/%3E%3C/g%3E%3Ccircle cx='256' cy='256' r='25' fill='%2322C55E'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="assets/fonts/fonts.css" />
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      color: #eef4fa;
+      background: #060a0e;
+      line-height: 1.62;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    .site-header {
+      position: sticky;
+      top: 18px;
+      z-index: 20;
+      max-width: 1120px;
+      width: calc(100% - 36px);
+      margin: 18px auto 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .pill {
+      height: 54px;
+      border-radius: 14px;
+      background: rgba(13, 19, 27, .86);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, .10);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, .32);
+      display: flex;
+      align-items: center;
+      padding: 0 20px;
+      gap: 28px;
+    }
+
+    .logo {
+      font-family: 'Archivo', system-ui, sans-serif;
+      font-size: 20px;
+      font-weight: 800;
+      font-stretch: 110%;
+      line-height: 1;
+      letter-spacing: -0.02em;
+      color: #ffffff;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      transition: opacity 0.2s ease;
+    }
+
+    .logo:hover { opacity: 0.82; }
+
+    .logo-mark {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: #10151d;
+      border: 1px solid rgba(74, 222, 128, .30);
+      box-shadow: 0 0 14px rgba(74, 222, 128, .12);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .logo-mark img { width: 26px; height: 26px; display: block; }
+
+    .nav-links {
+      display: flex;
+      gap: 20px;
+      font-size: 15px;
+      font-weight: 500;
+      color: rgba(226, 236, 248, .72);
+    }
+
+    .nav-links a:hover { color: #ffffff; }
+
+    .main-wrap {
+      flex: 1;
+      width: 100%;
+      max-width: 780px;
+      margin: 48px auto 72px;
+      padding: 0 20px;
+    }
+
+    .page-title {
+      font-family: 'Archivo', system-ui, sans-serif;
+      font-size: 42px;
+      font-weight: 800;
+      font-stretch: 108%;
+      letter-spacing: -0.02em;
+      margin-bottom: 24px;
+      color: #ffffff;
+    }
+
+    .legal-card {
+      background: #0d131b;
+      border: 1px solid rgba(255, 255, 255, .09);
+      border-radius: 24px;
+      padding: 34px 32px;
+      box-shadow: 0 18px 44px rgba(0, 0, 0, .35);
+    }
+
+    .legal-card h2 {
+      font-family: 'Archivo', system-ui, sans-serif;
+      font-size: 18px;
+      font-weight: 700;
+      margin: 22px 0 8px;
+      color: #ffffff;
+    }
+
+    .legal-card h2:first-child { margin-top: 0; }
+
+    .legal-card p {
+      color: rgba(226, 236, 248, .74);
+      font-size: 15.5px;
+      margin-bottom: 10px;
+    }
+
+    .legal-card a {
+      color: #4ade80;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 22px;
+      padding: 10px 18px;
+      border-radius: 11px;
+      background: #4ade80;
+      color: #05140b !important;
+      text-decoration: none !important;
+      font-size: 14.5px;
+      font-weight: 600;
+    }
+
+    .back-link:hover { opacity: .9; }
+
+    .site-footer {
+      border-top: 1px solid rgba(255, 255, 255, .08);
+      padding: 28px 20px;
+      background: #04070a;
+    }
+
+    .footer-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+      font-size: 14.5px;
+      color: rgba(226, 236, 248, .62);
+    }
+
+    .footer-links { display: flex; gap: 20px; }
+    .footer-links a:hover { color: #4ade80; }
+
+    @media (max-width: 600px) {
+      .nav-links { display: none; }
+      .page-title { font-size: 32px; }
+      .legal-card { padding: 24px 20px; border-radius: 18px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="pill">
+      <a href="index.html" class="logo" aria-label="JetCore Startseite">
+        <span class="logo-mark" aria-hidden="true">
+          <img src="assets/jetcore-logo.svg" alt="" />
+        </span>
+        <span>JetCore</span>
+      </a>
+      <nav class="nav-links" aria-label="Hauptnavigation">
+        <a href="index.html#apps">Apps</a>
+        <a href="index.html#principles">Prinzipien</a>
+        <a href="index.html#contact">Kontakt</a>
+        <a href="datenschutz.html">Datenschutz</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="main-wrap">
+    <h1 class="page-title">Impressum</h1>
+
+    <div class="legal-card">
+      <h2>Angaben gemäß § 5 DDG</h2>
+      <p>
+        <strong>JetCore</strong><br />
+        Inh. Jan Trauernicht-Isibor<br />
+        Lindenstr. 29<br />
+        26123 Oldenburg<br />
+        Deutschland
+      </p>
+
+      <h2>Kontakt</h2>
+      <p>
+        Telefon: <a href="tel:+4915679845009">+49 1567 9845009</a><br />
+        E-Mail (Allgemein): <a href="mailto:contact@jetcore.de">contact@jetcore.de</a><br />
+        E-Mail (App-Support): <a href="mailto:support@jetcore.de">support@jetcore.de</a><br />
+        Web: <a href="https://jetcore.de">https://jetcore.de</a>
+      </p>
+
+      <h2>Umsatzsteuer-Hinweis</h2>
+      <p>
+        Gemäß § 19 UStG wird keine Umsatzsteuer berechnet (Kleinunternehmerregelung).
+      </p>
+
+      <h2>Verantwortlich für den Inhalt nach § 18 Abs. 2 MStV</h2>
+      <p>
+        Jan Trauernicht-Isibor<br />
+        Anschrift wie oben.
+      </p>
+
+      <h2>Verbraucherstreitbeilegung (§ 36 VSBG)</h2>
+      <p>
+        Wir sind nicht bereit und nicht verpflichtet, an Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle teilzunehmen.
+      </p>
+
+      <h2>Haftung für Inhalte &amp; Urheberrecht</h2>
+      <p>
+        Als Diensteanbieter sind wir gemäß den allgemeinen Gesetzen für eigene Inhalte auf diesen Seiten verantwortlich. Alle auf dieser Website veröffentlichten Texte, Grafiken, App-Icons und Software-Darstellungen unterliegen dem deutschen Urheberrecht.
+      </p>
+
+      <a href="index.html" class="back-link">&larr; Zurück zur Startseite</a>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <span>&copy; 2026 <strong>JetCore</strong> &middot; jetcore.de</span>
+      <div class="footer-links">
+        <a href="impressum.html" aria-current="page">Impressum</a>
+        <a href="datenschutz.html">Datenschutzerklärung</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

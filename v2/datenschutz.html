@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Datenschutzerklärung gemäß DSGVO für jetcore.de und alle JetCore Android-Apps (Tresorex, CertLynx, BrainClear, WasserTracker)." />
+  <meta name="theme-color" content="#060a0e" />
+  <title>Datenschutzerklärung – JetCore</title>
+
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='112' fill='%2312151b'/%3E%3Cg fill='%23FFFFFF'%3E%3Cpath d='M 256 68 L 308 194 L 284.6 217.5 A 48 48 0 0 0 227.4 217.5 L 204 194 Z'/%3E%3Cpath d='M 217.5 227.4 L 192 202 L 116 286 L 116 356 L 192 310 L 217.5 284.6 A 48 48 0 0 1 217.5 227.4 Z'/%3E%3Cpath d='M 294.5 227.4 L 320 202 L 396 286 L 396 356 L 320 310 L 294.5 284.6 A 48 48 0 0 0 294.5 227.4 Z'/%3E%3Cpath d='M 227.4 294.5 L 204 318 L 256 396 L 308 318 L 284.6 294.5 A 48 48 0 0 1 227.4 294.5 Z'/%3E%3C/g%3E%3Ccircle cx='256' cy='256' r='25' fill='%2322C55E'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="assets/fonts/fonts.css" />
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      color: #eef4fa;
+      background: #060a0e;
+      line-height: 1.62;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    .site-header {
+      position: sticky;
+      top: 18px;
+      z-index: 20;
+      max-width: 1120px;
+      width: calc(100% - 36px);
+      margin: 18px auto 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .pill {
+      height: 54px;
+      border-radius: 14px;
+      background: rgba(13, 19, 27, .86);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, .10);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, .32);
+      display: flex;
+      align-items: center;
+      padding: 0 20px;
+      gap: 28px;
+    }
+
+    .logo {
+      font-family: 'Archivo', system-ui, sans-serif;
+      font-size: 20px;
+      font-weight: 800;
+      font-stretch: 110%;
+      line-height: 1;
+      letter-spacing: -0.02em;
+      color: #ffffff;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      transition: opacity 0.2s ease;
+    }
+
+    .logo:hover { opacity: 0.82; }
+
+    .logo-mark {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: #10151d;
+      border: 1px solid rgba(74, 222, 128, .30);
+      box-shadow: 0 0 14px rgba(74, 222, 128, .12);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .logo-mark img { width: 26px; height: 26px; display: block; }
+
+    .nav-links {
+      display: flex;
+      gap: 20px;
+      font-size: 15px;
+      font-weight: 500;
+      color: rgba(226, 236, 248, .72);
+    }
+
+    .nav-links a:hover { color: #ffffff; }
+
+    .main-wrap {
+      flex: 1;
+      width: 100%;
+      max-width: 820px;
+      margin: 48px auto 72px;
+      padding: 0 20px;
+    }
+
+    .page-title {
+      font-family: 'Archivo', system-ui, sans-serif;
+      font-size: 42px;
+      font-weight: 800;
+      font-stretch: 108%;
+      letter-spacing: -0.02em;
+      margin-bottom: 8px;
+      color: #ffffff;
+    }
+
+    .page-sub {
+      color: rgba(226, 236, 248, .62);
+      font-size: 15.5px;
+      margin-bottom: 24px;
+    }
+
+    .legal-card {
+      background: #0d131b;
+      border: 1px solid rgba(255, 255, 255, .09);
+      border-radius: 24px;
+      padding: 34px 32px;
+      box-shadow: 0 18px 44px rgba(0, 0, 0, .35);
+    }
+
+    .legal-card h2 {
+      font-family: 'Archivo', system-ui, sans-serif;
+      font-size: 18px;
+      font-weight: 700;
+      margin: 26px 0 10px;
+      color: #ffffff;
+    }
+
+    .legal-card h2:first-child { margin-top: 0; }
+
+    .legal-card p {
+      color: rgba(226, 236, 248, .74);
+      font-size: 15.5px;
+      margin-bottom: 10px;
+    }
+
+    .legal-card ul {
+      margin: 10px 0 14px 20px;
+      color: rgba(226, 236, 248, .74);
+      font-size: 15px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .legal-card a {
+      color: #4ade80;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .app-block {
+      margin: 14px 0;
+      padding: 18px 20px;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, .035);
+      border: 1px solid rgba(255, 255, 255, .08);
+      scroll-margin-top: 90px;
+    }
+
+    .app-block:target {
+      border-color: rgba(74, 222, 128, .55);
+      background: rgba(74, 222, 128, .07);
+    }
+
+    .app-block h3 {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      font-family: 'Archivo', system-ui, sans-serif;
+      font-size: 16px;
+      font-weight: 700;
+      color: #ffffff;
+      margin-bottom: 8px;
+    }
+
+    .app-block h3 code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12px;
+      color: #4ade80;
+      background: rgba(74, 222, 128, .12);
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 22px;
+      padding: 10px 18px;
+      border-radius: 11px;
+      background: #4ade80;
+      color: #05140b !important;
+      text-decoration: none !important;
+      font-size: 14.5px;
+      font-weight: 600;
+    }
+
+    .back-link:hover { opacity: .9; }
+
+    .site-footer {
+      border-top: 1px solid rgba(255, 255, 255, .08);
+      padding: 28px 20px;
+      background: #04070a;
+    }
+
+    .footer-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+      font-size: 14.5px;
+      color: rgba(226, 236, 248, .62);
+    }
+
+    .footer-links { display: flex; gap: 20px; }
+    .footer-links a:hover { color: #4ade80; }
+
+    @media (max-width: 600px) {
+      .nav-links { display: none; }
+      .page-title { font-size: 32px; }
+      .legal-card { padding: 24px 20px; border-radius: 18px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="pill">
+      <a href="index.html" class="logo" aria-label="JetCore Startseite">
+        <span class="logo-mark" aria-hidden="true">
+          <img src="assets/jetcore-logo.svg" alt="" />
+        </span>
+        <span>JetCore</span>
+      </a>
+      <nav class="nav-links" aria-label="Hauptnavigation">
+        <a href="index.html#apps">Apps</a>
+        <a href="index.html#principles">Prinzipien</a>
+        <a href="index.html#contact">Kontakt</a>
+        <a href="impressum.html">Impressum</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="main-wrap">
+    <h1 class="page-title">Datenschutzerklärung</h1>
+    <p class="page-sub">Gültig für die Website jetcore.de sowie für alle Android-Apps von JetCore (DSGVO &amp; Google Play).</p>
+
+    <div class="legal-card">
+      <h2>1. Verantwortlicher</h2>
+      <p>
+        Verantwortlich für die Datenverarbeitung auf dieser Website (<strong>jetcore.de</strong>) sowie in den von <strong>JetCore</strong> veröffentlichten Android-Applikationen im Sinne der Datenschutz-Grundverordnung (DSGVO) ist:<br />
+        <strong>JetCore – Inh. Jan Trauernicht-Isibor</strong><br />
+        Lindenstr. 29, 26123 Oldenburg, Deutschland<br />
+        Telefon: <a href="tel:+4915679845009">+49 1567 9845009</a><br />
+        E-Mail: <a href="mailto:contact@jetcore.de">contact@jetcore.de</a>
+      </p>
+
+      <h2>2. Datenschutz-Grundsätze für alle JetCore Android-Apps</h2>
+      <p>Alle Android-Applikationen von JetCore folgen konsequent den Prinzipien der Datensparsamkeit und einer <strong>Local-First</strong>-Architektur:</p>
+      <ul>
+        <li><strong>Kein JetCore-Backend &amp; kein Benutzerkonto:</strong> Wir betreiben keine eigenen Server zur Speicherung Ihrer Dateien, Trinkprotokolle, Zertifikate oder Nutzungsstatistiken.</li>
+        <li><strong>Keine Werbung &amp; keine Analyse-SDKs:</strong> Unsere Apps enthalten weder Werbenetzwerke noch Tracking-, Profilbildungs- oder Drittanbieter-Telemetrie-Bibliotheken.</li>
+        <li><strong>Google Play Store &amp; In-App-Käufe:</strong> Downloads sowie optionale Pro-Upgrades werden eigenverantwortlich über Google Ireland Limited (Gordon House, Barrow Street, Dublin 4, Irland) gemäß der Google-Datenschutzerklärung abgewickelt.</li>
+      </ul>
+
+      <h2>3. Datenschutzhinweise pro App</h2>
+
+      <div class="app-block" id="tresorex">
+        <h3><span>Tresorex</span><code>Zero-Knowledge Tresor</code></h3>
+        <p>Sämtliche Tresor-Inhalte (Dateien, Fotos, Sprachnotizen, strukturierte Einträge) werden lokal auf Ihrem Endgerät mittels moderner Verschlüsselung (AES-256-GCM und Argon2id) sowie geräteseitiger Hardware-Sicherheit geschützt. Die optionale In-App-Kamera entfernt EXIF-/GPS-Metadaten und verschlüsselt direkt im Arbeitsspeicher ohne Speicherung in der System-Galerie.</p>
+        <p>Ausschließlich wenn Sie optional den <strong>Cloud-Sync</strong> einrichten, kommuniziert Ihr Gerät direkt mit dem von Ihnen gewählten Speicheranbieter (z.&nbsp;B. WebDAV/Nextcloud, Seafile, Google Drive, Microsoft OneDrive, Dropbox oder lokaler Ordner). Es werden ausschließlich clientseitig verschlüsselte Dateien mit zufälligen, verschleierten Dateinamen übertragen – niemals Klartextdaten und niemals über Server von JetCore.</p>
+      </div>
+
+      <div class="app-block" id="certlynx">
+        <h3><span>CertLynx</span><code>SSL/TLS &amp; X.509 Toolkit</code></h3>
+        <p>Zertifikats-Inspektion (PEM, DER, CSR, PKCS#12), lokaler Tresor, JSON-Backups sowie lokale Ablaufwarnungen erfolgen zu 100 % auf Ihrem Endgerät.</p>
+        <p>Ausschließlich nach Ihrem ausdrücklichen <strong>Opt-In für die Live-URL-Prüfung</strong> baut CertLynx eine direkte TLS-/SNI-Verbindung von Ihrem Gerät zum angegebenen Host auf, um dessen Zertifikatskette auszulesen. Es werden keine Abfragen über JetCore geleitet.</p>
+      </div>
+
+      <div class="app-block" id="brainclear">
+        <h3><span>BrainClear</span><code>Digital Wellbeing</code></h3>
+        <p>BrainClear besitzt keine Internet-Berechtigung und arbeitet vollständig offline. Der Zugriff auf Android-Nutzungsstatistiken erfolgt ausschließlich lokal auf dem Endgerät zur Berechnung von Klarheits-Score, Fokus-Sessions und Streaks. Es verlassen zu keinem Zeitpunkt Nutzungsdaten Ihr Gerät.</p>
+      </div>
+
+      <div class="app-block" id="wassertracker">
+        <h3><span>WasserTracker</span><code>3D-Trinktracker</code></h3>
+        <p>WasserTracker besitzt keine Internet-Berechtigung und arbeitet vollständig offline. Trinkprotokolle, Ihr 3D-Hain, Einstellungen sowie optionale CSV-/JSON-Exporte verbleiben ausschließlich auf Ihrem Gerät. Die Benachrichtigungs-Berechtigung dient rein lokalen Trinkerinnerungen.</p>
+      </div>
+
+      <h2>4. Datenverarbeitung beim Besuch dieser Website (jetcore.de)</h2>
+      <p>Diese Website setzt <strong>keine Cookies</strong>, verwendet <strong>kein Tracking</strong>, bindet <strong>keine Analyse- oder Werbe-Skripte</strong> ein und lädt <strong>alle Schriftarten ausschließlich lokal</strong> vom eigenen Server (keine externen Verbindungen zu Google Fonts oder Drittanbieter-CDNs).</p>
+      <p>Beim Abruf der Website verarbeitet der Hosting-Anbieter technisch notwendige Verbindungsdaten in Server-Logfiles (z.&nbsp;B. IP-Adresse, Zeitpunkt des Abrufs, angeforderte Datei, Browsertyp), um Auslieferung und IT-Sicherheit zu gewährleisten (Rechtsgrundlage: Art. 6 Abs. 1 lit. f DSGVO).</p>
+
+      <h2>5. Kontaktaufnahme per E-Mail</h2>
+      <p>Wenn Sie uns per E-Mail (<a href="mailto:contact@jetcore.de">contact@jetcore.de</a> oder <a href="mailto:support@jetcore.de">support@jetcore.de</a>) kontaktieren, werden Ihre Angaben ausschließlich zur Bearbeitung Ihres Anliegens verarbeitet (Art. 6 Abs. 1 lit. b bzw. lit. f DSGVO) und ohne Ihre Einwilligung nicht an Dritte weitergegeben.</p>
+
+      <h2>6. Ihre Rechte nach der DSGVO</h2>
+      <p>Ihnen stehen im Rahmen der gesetzlichen Vorgaben folgende Rechte zu: Recht auf Auskunft (Art. 15 DSGVO), Berichtigung (Art. 16 DSGVO), Löschung (Art. 17 DSGVO), Einschränkung der Verarbeitung (Art. 18 DSGVO), Datenübertragbarkeit (Art. 20 DSGVO), Widerspruch (Art. 21 DSGVO) sowie ein Beschwerderecht bei einer Datenschutz-Aufsichtsbehörde (Art. 77 DSGVO).</p>
+
+      <a href="index.html" class="back-link">&larr; Zurück zur Startseite</a>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <span>&copy; 2026 <strong>JetCore</strong> &middot; jetcore.de</span>
+      <div class="footer-links">
+        <a href="impressum.html">Impressum</a>
+        <a href="datenschutz.html" aria-current="page">Datenschutzerklärung</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
