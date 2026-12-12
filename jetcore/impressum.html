@@ -92,6 +92,56 @@
 
     .nav-links a:hover { color: #ffffff; }
 
+    .lang-switch {
+      height: 36px;
+      padding: 3px;
+      border-radius: 999px;
+      background: rgba(13, 19, 27, .86);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, .12);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, .32);
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+      font-family: 'Inter', system-ui, sans-serif;
+      font-size: 12.5px;
+      font-weight: 600;
+      letter-spacing: .04em;
+    }
+
+    .lang-btn {
+      height: 100%;
+      padding: 0 11px;
+      border: 0;
+      background: transparent;
+      border-radius: 999px;
+      color: rgba(226, 236, 248, .72);
+      font: inherit;
+      cursor: pointer;
+      transition: background-color .25s ease, color .25s ease;
+    }
+
+    .lang-btn:hover { color: #ffffff; }
+
+    .lang-btn.active {
+      background: #4ade80;
+      color: #05140b;
+    }
+
+    .lang-notice {
+      display: none;
+      margin-bottom: 18px;
+      padding: 12px 15px;
+      border-radius: 12px;
+      background: rgba(74, 222, 128, .08);
+      border: 1px solid rgba(74, 222, 128, .24);
+      color: rgba(226, 236, 248, .82);
+      font-size: 14px;
+    }
+
+    html[lang="en"] .lang-notice { display: block; }
+
     .main-wrap {
       flex: 1;
       width: 100%;
@@ -194,20 +244,28 @@
         <span>JetCore</span>
       </a>
       <nav class="nav-links" aria-label="Hauptnavigation">
-        <a href="index.html#apps">Apps</a>
-        <a href="index.html#principles">Prinzipien</a>
-        <a href="index.html#contact">Kontakt</a>
-        <a href="datenschutz.html">Datenschutz</a>
+        <a href="index.html#apps" data-i18n="nav_apps">Apps</a>
+        <a href="index.html#principles" data-i18n="nav_principles">Prinzipien</a>
+        <a href="index.html#contact" data-i18n="nav_contact">Kontakt</a>
+        <a href="datenschutz.html" data-i18n="nav_privacy">Datenschutz</a>
       </nav>
+    </div>
+    <div class="lang-switch" role="group" aria-label="Language switcher">
+      <button type="button" class="lang-btn active" data-lang="de" aria-pressed="true">DE</button>
+      <button type="button" class="lang-btn" data-lang="en" aria-pressed="false">EN</button>
     </div>
   </header>
 
   <main class="main-wrap">
-    <h1 class="page-title">Impressum</h1>
+    <h1 class="page-title" data-i18n="page_title">Impressum</h1>
 
     <div class="legal-card">
-      <h2>Angaben gemäß § 5 DDG</h2>
-      <p>
+      <div class="lang-notice" data-i18n="en_notice">
+        This English translation is provided for convenience. In case of doubt, the German version is legally binding.
+      </div>
+
+      <h2 data-i18n="h_ddg">Angaben gemäß § 5 DDG</h2>
+      <p data-i18n-html="p_ddg">
         <strong>JetCore</strong><br />
         Inh. Jan Trauernicht-Isibor<br />
         Lindenstr. 29<br />
@@ -215,36 +273,36 @@
         Deutschland
       </p>
 
-      <h2>Kontakt</h2>
-      <p>
+      <h2 data-i18n="h_contact">Kontakt</h2>
+      <p data-i18n-html="p_contact">
         Telefon: <a href="tel:+4915679845009">+49 1567 9845009</a><br />
         E-Mail (Allgemein): <a href="mailto:contact@jetcore.de">contact@jetcore.de</a><br />
         E-Mail (App-Support): <a href="mailto:support@jetcore.de">support@jetcore.de</a><br />
         Web: <a href="https://jetcore.de">https://jetcore.de</a>
       </p>
 
-      <h2>Umsatzsteuer-Hinweis</h2>
-      <p>
+      <h2 data-i18n="h_vat">Umsatzsteuer-Hinweis</h2>
+      <p data-i18n="p_vat">
         Gemäß § 19 UStG wird keine Umsatzsteuer berechnet (Kleinunternehmerregelung).
       </p>
 
-      <h2>Verantwortlich für den Inhalt nach § 18 Abs. 2 MStV</h2>
-      <p>
+      <h2 data-i18n="h_mstv">Verantwortlich für den Inhalt nach § 18 Abs. 2 MStV</h2>
+      <p data-i18n-html="p_mstv">
         Jan Trauernicht-Isibor<br />
         Anschrift wie oben.
       </p>
 
-      <h2>Verbraucherstreitbeilegung (§ 36 VSBG)</h2>
-      <p>
+      <h2 data-i18n="h_vsbg">Verbraucherstreitbeilegung (§ 36 VSBG)</h2>
+      <p data-i18n="p_vsbg">
         Wir sind nicht bereit und nicht verpflichtet, an Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle teilzunehmen.
       </p>
 
-      <h2>Haftung für Inhalte &amp; Urheberrecht</h2>
-      <p>
+      <h2 data-i18n="h_liability">Haftung für Inhalte &amp; Urheberrecht</h2>
+      <p data-i18n="p_liability">
         Als Diensteanbieter sind wir gemäß den allgemeinen Gesetzen für eigene Inhalte auf diesen Seiten verantwortlich. Alle auf dieser Website veröffentlichten Texte, Grafiken, App-Icons und Software-Darstellungen unterliegen dem deutschen Urheberrecht.
       </p>
 
-      <a href="index.html" class="back-link">&larr; Zurück zur Startseite</a>
+      <a href="index.html" class="back-link" data-i18n="back_home">&larr; Zurück zur Startseite</a>
     </div>
   </main>
 
@@ -252,10 +310,116 @@
     <div class="footer-inner">
       <span>&copy; 2026 <strong>JetCore</strong> &middot; jetcore.de</span>
       <div class="footer-links">
-        <a href="impressum.html" aria-current="page">Impressum</a>
-        <a href="datenschutz.html">Datenschutzerklärung</a>
+        <a href="impressum.html" aria-current="page" data-i18n="footer_imprint">Impressum</a>
+        <a href="datenschutz.html" data-i18n="footer_privacy">Datenschutzerklärung</a>
       </div>
     </div>
   </footer>
+
+  <script>
+    (() => {
+      const LANG_STORAGE_KEY = 'jetcore-lang';
+      const langBtns = Array.from(document.querySelectorAll('.lang-btn'));
+
+      const I18N = {
+        de: {
+          title: 'Impressum – JetCore',
+          nav_apps: 'Apps',
+          nav_principles: 'Prinzipien',
+          nav_contact: 'Kontakt',
+          nav_privacy: 'Datenschutz',
+          page_title: 'Impressum',
+          en_notice: '',
+          h_ddg: 'Angaben gemäß § 5 DDG',
+          p_ddg: '<strong>JetCore</strong><br />Inh. Jan Trauernicht-Isibor<br />Lindenstr. 29<br />26123 Oldenburg<br />Deutschland',
+          h_contact: 'Kontakt',
+          p_contact: 'Telefon: <a href="tel:+4915679845009">+49 1567 9845009</a><br />E-Mail (Allgemein): <a href="mailto:contact@jetcore.de">contact@jetcore.de</a><br />E-Mail (App-Support): <a href="mailto:support@jetcore.de">support@jetcore.de</a><br />Web: <a href="https://jetcore.de">https://jetcore.de</a>',
+          h_vat: 'Umsatzsteuer-Hinweis',
+          p_vat: 'Gemäß § 19 UStG wird keine Umsatzsteuer berechnet (Kleinunternehmerregelung).',
+          h_mstv: 'Verantwortlich für den Inhalt nach § 18 Abs. 2 MStV',
+          p_mstv: 'Jan Trauernicht-Isibor<br />Anschrift wie oben.',
+          h_vsbg: 'Verbraucherstreitbeilegung (§ 36 VSBG)',
+          p_vsbg: 'Wir sind nicht bereit und nicht verpflichtet, an Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle teilzunehmen.',
+          h_liability: 'Haftung für Inhalte & Urheberrecht',
+          p_liability: 'Als Diensteanbieter sind wir gemäß den allgemeinen Gesetzen für eigene Inhalte auf diesen Seiten verantwortlich. Alle auf dieser Website veröffentlichten Texte, Grafiken, App-Icons und Software-Darstellungen unterliegen dem deutschen Urheberrecht.',
+          back_home: '← Zurück zur Startseite',
+          footer_imprint: 'Impressum',
+          footer_privacy: 'Datenschutzerklärung'
+        },
+        en: {
+          title: 'Imprint – JetCore',
+          nav_apps: 'Apps',
+          nav_principles: 'Principles',
+          nav_contact: 'Contact',
+          nav_privacy: 'Privacy',
+          page_title: 'Imprint',
+          en_notice: 'This English translation is provided for convenience. In case of doubt, the German version is legally binding.',
+          h_ddg: 'Information pursuant to § 5 DDG (German Digital Services Act)',
+          p_ddg: '<strong>JetCore</strong><br />Owner: Jan Trauernicht-Isibor<br />Lindenstr. 29<br />26123 Oldenburg<br />Germany',
+          h_contact: 'Contact',
+          p_contact: 'Phone: <a href="tel:+4915679845009">+49 1567 9845009</a><br />Email (General): <a href="mailto:contact@jetcore.de">contact@jetcore.de</a><br />Email (App Support): <a href="mailto:support@jetcore.de">support@jetcore.de</a><br />Web: <a href="https://jetcore.de">https://jetcore.de</a>',
+          h_vat: 'VAT Notice',
+          p_vat: 'In accordance with § 19 UStG (German Small Business Regulation), no VAT is charged.',
+          h_mstv: 'Responsible for Content pursuant to § 18 (2) MStV',
+          p_mstv: 'Jan Trauernicht-Isibor<br />Address as stated above.',
+          h_vsbg: 'Consumer Dispute Resolution (§ 36 VSBG)',
+          p_vsbg: 'We are neither willing nor obliged to participate in dispute resolution proceedings before a consumer arbitration board.',
+          h_liability: 'Liability for Content & Copyright',
+          p_liability: 'As a service provider, we are responsible for our own content on these pages in accordance with general laws. All texts, graphics, app icons, and software representations published on this website are subject to German copyright law.',
+          back_home: '← Back to Home',
+          footer_imprint: 'Imprint',
+          footer_privacy: 'Privacy Policy'
+        }
+      };
+
+      function detectInitialLang() {
+        try {
+          const saved = window.localStorage.getItem(LANG_STORAGE_KEY);
+          if (saved === 'de' || saved === 'en') return saved;
+        } catch (_) {}
+        const langs = Array.isArray(navigator.languages) && navigator.languages.length
+          ? navigator.languages
+          : [navigator.language || ''];
+        for (const l of langs) {
+          const code = String(l || '').toLowerCase();
+          if (code.startsWith('de')) return 'de';
+          if (code.startsWith('en')) return 'en';
+        }
+        return 'en';
+      }
+
+      function applyLang(lang, persist = false) {
+        const currentLang = lang === 'en' ? 'en' : 'de';
+        const dict = I18N[currentLang];
+        document.documentElement.lang = currentLang;
+        document.title = dict.title;
+
+        document.querySelectorAll('[data-i18n]').forEach((el) => {
+          const key = el.getAttribute('data-i18n');
+          if (key in dict) el.textContent = dict[key];
+        });
+
+        document.querySelectorAll('[data-i18n-html]').forEach((el) => {
+          const key = el.getAttribute('data-i18n-html');
+          if (key in dict) el.innerHTML = dict[key];
+        });
+
+        langBtns.forEach((b) => {
+          const active = b.dataset.lang === currentLang;
+          b.classList.toggle('active', active);
+          b.setAttribute('aria-pressed', active ? 'true' : 'false');
+        });
+
+        if (persist) {
+          try {
+            window.localStorage.setItem(LANG_STORAGE_KEY, currentLang);
+          } catch (_) {}
+        }
+      }
+
+      langBtns.forEach((b) => b.addEventListener('click', () => applyLang(b.dataset.lang, true)));
+      applyLang(detectInitialLang());
+    })();
+  </script>
 </body>
 </html>

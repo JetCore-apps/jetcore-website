@@ -93,6 +93,56 @@
 
     .nav-links a:hover { color: #ffffff; }
 
+    .lang-switch {
+      height: 36px;
+      padding: 3px;
+      border-radius: 999px;
+      background: rgba(13, 19, 27, .86);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, .12);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, .32);
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+      font-family: 'Inter', system-ui, sans-serif;
+      font-size: 12.5px;
+      font-weight: 600;
+      letter-spacing: .04em;
+    }
+
+    .lang-btn {
+      height: 100%;
+      padding: 0 11px;
+      border: 0;
+      background: transparent;
+      border-radius: 999px;
+      color: rgba(226, 236, 248, .72);
+      font: inherit;
+      cursor: pointer;
+      transition: background-color .25s ease, color .25s ease;
+    }
+
+    .lang-btn:hover { color: #ffffff; }
+
+    .lang-btn.active {
+      background: #4ade80;
+      color: #05140b;
+    }
+
+    .lang-notice {
+      display: none;
+      margin-bottom: 18px;
+      padding: 12px 15px;
+      border-radius: 12px;
+      background: rgba(74, 222, 128, .08);
+      border: 1px solid rgba(74, 222, 128, .24);
+      color: rgba(226, 236, 248, .82);
+      font-size: 14px;
+    }
+
+    html[lang="en"] .lang-notice { display: block; }
+
     .main-wrap {
       flex: 1;
       width: 100%;
@@ -246,21 +296,29 @@
         <span>JetCore</span>
       </a>
       <nav class="nav-links" aria-label="Hauptnavigation">
-        <a href="index.html#apps">Apps</a>
-        <a href="index.html#principles">Prinzipien</a>
-        <a href="index.html#contact">Kontakt</a>
-        <a href="impressum.html">Impressum</a>
+        <a href="index.html#apps" data-i18n="nav_apps">Apps</a>
+        <a href="index.html#principles" data-i18n="nav_principles">Prinzipien</a>
+        <a href="index.html#contact" data-i18n="nav_contact">Kontakt</a>
+        <a href="impressum.html" data-i18n="nav_imprint">Impressum</a>
       </nav>
+    </div>
+    <div class="lang-switch" role="group" aria-label="Language switcher">
+      <button type="button" class="lang-btn active" data-lang="de" aria-pressed="true">DE</button>
+      <button type="button" class="lang-btn" data-lang="en" aria-pressed="false">EN</button>
     </div>
   </header>
 
   <main class="main-wrap">
-    <h1 class="page-title">Datenschutzerklärung</h1>
-    <p class="page-sub">Gültig für die Website jetcore.de sowie für alle Android-Apps von JetCore (DSGVO &amp; Google Play).</p>
+    <h1 class="page-title" data-i18n="page_title">Datenschutzerklärung</h1>
+    <p class="page-sub" data-i18n="page_sub">Gültig für die Website jetcore.de sowie für alle Android-Apps von JetCore (DSGVO &amp; Google Play).</p>
 
     <div class="legal-card">
-      <h2>1. Verantwortlicher</h2>
-      <p>
+      <div class="lang-notice" data-i18n="en_notice">
+        This English translation is provided for convenience. In case of doubt, the German version is legally binding.
+      </div>
+
+      <h2 data-i18n="h1">1. Verantwortlicher</h2>
+      <p data-i18n-html="p1">
         Verantwortlich für die Datenverarbeitung auf dieser Website (<strong>jetcore.de</strong>) sowie in den von <strong>JetCore</strong> veröffentlichten Android-Applikationen im Sinne der Datenschutz-Grundverordnung (DSGVO) ist:<br />
         <strong>JetCore – Inh. Jan Trauernicht-Isibor</strong><br />
         Lindenstr. 29, 26123 Oldenburg, Deutschland<br />
@@ -268,49 +326,49 @@
         E-Mail: <a href="mailto:contact@jetcore.de">contact@jetcore.de</a>
       </p>
 
-      <h2>2. Datenschutz-Grundsätze für alle JetCore Android-Apps</h2>
-      <p>Alle Android-Applikationen von JetCore folgen konsequent den Prinzipien der Datensparsamkeit und einer <strong>Local-First</strong>-Architektur:</p>
+      <h2 data-i18n="h2">2. Datenschutz-Grundsätze für alle JetCore Android-Apps</h2>
+      <p data-i18n-html="p2">Alle Android-Applikationen von JetCore folgen konsequent den Prinzipien der Datensparsamkeit und einer <strong>Local-First</strong>-Architektur:</p>
       <ul>
-        <li><strong>Kein JetCore-Backend &amp; kein Benutzerkonto:</strong> Wir betreiben keine eigenen Server zur Speicherung Ihrer Dateien, Trinkprotokolle, Zertifikate oder Nutzungsstatistiken.</li>
-        <li><strong>Keine Werbung &amp; keine Analyse-SDKs:</strong> Unsere Apps enthalten weder Werbenetzwerke noch Tracking-, Profilbildungs- oder Drittanbieter-Telemetrie-Bibliotheken.</li>
-        <li><strong>Google Play Store &amp; In-App-Käufe:</strong> Downloads sowie optionale Pro-Upgrades werden eigenverantwortlich über Google Ireland Limited (Gordon House, Barrow Street, Dublin 4, Irland) gemäß der Google-Datenschutzerklärung abgewickelt.</li>
+        <li data-i18n-html="li1"><strong>Kein JetCore-Backend &amp; kein Benutzerkonto:</strong> Wir betreiben keine eigenen Server zur Speicherung Ihrer Dateien, Trinkprotokolle, Zertifikate oder Nutzungsstatistiken.</li>
+        <li data-i18n-html="li2"><strong>Keine Werbung &amp; keine Analyse-SDKs:</strong> Unsere Apps enthalten weder Werbenetzwerke noch Tracking-, Profilbildungs- oder Drittanbieter-Telemetrie-Bibliotheken.</li>
+        <li data-i18n-html="li3"><strong>Google Play Store &amp; In-App-Käufe:</strong> Downloads sowie optionale Pro-Upgrades werden eigenverantwortlich über Google Ireland Limited (Gordon House, Barrow Street, Dublin 4, Irland) gemäß der Google-Datenschutzerklärung abgewickelt.</li>
       </ul>
 
-      <h2>3. Datenschutzhinweise pro App</h2>
+      <h2 data-i18n="h3">3. Datenschutzhinweise pro App</h2>
 
       <div class="app-block" id="tresorex">
-        <h3><span>Tresorex</span><code>Zero-Knowledge Tresor</code></h3>
-        <p>Sämtliche Tresor-Inhalte (Dateien, Fotos, Sprachnotizen, strukturierte Einträge) werden lokal auf Ihrem Endgerät mittels moderner Verschlüsselung (AES-256-GCM und Argon2id) sowie geräteseitiger Hardware-Sicherheit geschützt. Die optionale In-App-Kamera entfernt EXIF-/GPS-Metadaten und verschlüsselt direkt im Arbeitsspeicher ohne Speicherung in der System-Galerie.</p>
-        <p>Ausschließlich wenn Sie optional den <strong>Cloud-Sync</strong> einrichten, kommuniziert Ihr Gerät direkt mit dem von Ihnen gewählten Speicheranbieter (z.&nbsp;B. WebDAV/Nextcloud, Seafile, Google Drive, Microsoft OneDrive, Dropbox oder lokaler Ordner). Es werden ausschließlich clientseitig verschlüsselte Dateien mit zufälligen, verschleierten Dateinamen übertragen – niemals Klartextdaten und niemals über Server von JetCore.</p>
+        <h3><span>Tresorex</span><code data-i18n="app_tresorex_tag">Zero-Knowledge Tresor</code></h3>
+        <p data-i18n="app_tresorex_p1">Sämtliche Tresor-Inhalte (Dateien, Fotos, Sprachnotizen, strukturierte Einträge) werden lokal auf Ihrem Endgerät mittels moderner Verschlüsselung (AES-256-GCM und Argon2id) sowie geräteseitiger Hardware-Sicherheit geschützt. Die optionale In-App-Kamera entfernt EXIF-/GPS-Metadaten und verschlüsselt direkt im Arbeitsspeicher ohne Speicherung in der System-Galerie.</p>
+        <p data-i18n-html="app_tresorex_p2">Ausschließlich wenn Sie optional den <strong>Cloud-Sync</strong> einrichten, kommuniziert Ihr Gerät direkt mit dem von Ihnen gewählten Speicheranbieter (z.&nbsp;B. WebDAV/Nextcloud, Seafile, Google Drive, Microsoft OneDrive, Dropbox oder lokaler Ordner). Es werden ausschließlich clientseitig verschlüsselte Dateien mit zufälligen, verschleierten Dateinamen übertragen – niemals Klartextdaten und niemals über Server von JetCore.</p>
       </div>
 
       <div class="app-block" id="certlynx">
-        <h3><span>CertLynx</span><code>SSL/TLS &amp; X.509 Toolkit</code></h3>
-        <p>Zertifikats-Inspektion (PEM, DER, CSR, PKCS#12), lokaler Tresor, JSON-Backups sowie lokale Ablaufwarnungen erfolgen zu 100 % auf Ihrem Endgerät.</p>
-        <p>Ausschließlich nach Ihrem ausdrücklichen <strong>Opt-In für die Live-URL-Prüfung</strong> baut CertLynx eine direkte TLS-/SNI-Verbindung von Ihrem Gerät zum angegebenen Host auf, um dessen Zertifikatskette auszulesen. Es werden keine Abfragen über JetCore geleitet.</p>
+        <h3><span>CertLynx</span><code data-i18n="app_certlynx_tag">SSL/TLS &amp; X.509 Toolkit</code></h3>
+        <p data-i18n="app_certlynx_p1">Zertifikats-Inspektion (PEM, DER, CSR, PKCS#12), lokaler Tresor, JSON-Backups sowie lokale Ablaufwarnungen erfolgen zu 100 % auf Ihrem Endgerät.</p>
+        <p data-i18n-html="app_certlynx_p2">Ausschließlich nach Ihrem ausdrücklichen <strong>Opt-In für die Live-URL-Prüfung</strong> baut CertLynx eine direkte TLS-/SNI-Verbindung von Ihrem Gerät zum angegebenen Host auf, um dessen Zertifikatskette auszulesen. Es werden keine Abfragen über JetCore geleitet.</p>
       </div>
 
       <div class="app-block" id="brainclear">
-        <h3><span>BrainClear</span><code>Digital Wellbeing</code></h3>
-        <p>BrainClear besitzt keine Internet-Berechtigung und arbeitet vollständig offline. Der Zugriff auf Android-Nutzungsstatistiken erfolgt ausschließlich lokal auf dem Endgerät zur Berechnung von Klarheits-Score, Fokus-Sessions und Streaks. Es verlassen zu keinem Zeitpunkt Nutzungsdaten Ihr Gerät.</p>
+        <h3><span>BrainClear</span><code data-i18n="app_brainclear_tag">Digital Wellbeing</code></h3>
+        <p data-i18n="app_brainclear_p1">BrainClear besitzt keine Internet-Berechtigung und arbeitet vollständig offline. Der Zugriff auf Android-Nutzungsstatistiken erfolgt ausschließlich lokal auf dem Endgerät zur Berechnung von Klarheits-Score, Fokus-Sessions und Streaks. Es verlassen zu keinem Zeitpunkt Nutzungsdaten Ihr Gerät.</p>
       </div>
 
       <div class="app-block" id="wassertracker">
-        <h3><span>WasserTracker</span><code>3D-Trinktracker</code></h3>
-        <p>WasserTracker besitzt keine Internet-Berechtigung und arbeitet vollständig offline. Trinkprotokolle, Ihr 3D-Hain, Einstellungen sowie optionale CSV-/JSON-Exporte verbleiben ausschließlich auf Ihrem Gerät. Die Benachrichtigungs-Berechtigung dient rein lokalen Trinkerinnerungen.</p>
+        <h3><span>WasserTracker</span><code data-i18n="app_wassertracker_tag">3D-Trinktracker</code></h3>
+        <p data-i18n="app_wassertracker_p1">WasserTracker besitzt keine Internet-Berechtigung und arbeitet vollständig offline. Trinkprotokolle, Ihr 3D-Hain, Einstellungen sowie optionale CSV-/JSON-Exporte verbleiben ausschließlich auf Ihrem Gerät. Die Benachrichtigungs-Berechtigung dient rein lokalen Trinkerinnerungen.</p>
       </div>
 
-      <h2>4. Datenverarbeitung beim Besuch dieser Website (jetcore.de)</h2>
-      <p>Diese Website setzt <strong>keine Cookies</strong>, verwendet <strong>kein Tracking</strong>, bindet <strong>keine Analyse- oder Werbe-Skripte</strong> ein und lädt <strong>alle Schriftarten ausschließlich lokal</strong> vom eigenen Server (keine externen Verbindungen zu Google Fonts oder Drittanbieter-CDNs).</p>
-      <p>Beim Abruf der Website verarbeitet der Hosting-Anbieter technisch notwendige Verbindungsdaten in Server-Logfiles (z.&nbsp;B. IP-Adresse, Zeitpunkt des Abrufs, angeforderte Datei, Browsertyp), um Auslieferung und IT-Sicherheit zu gewährleisten (Rechtsgrundlage: Art. 6 Abs. 1 lit. f DSGVO).</p>
+      <h2 data-i18n="h4">4. Datenverarbeitung beim Besuch dieser Website (jetcore.de)</h2>
+      <p data-i18n-html="p4_1">Diese Website setzt <strong>keine Cookies</strong>, verwendet <strong>kein Tracking</strong>, bindet <strong>keine Analyse- oder Werbe-Skripte</strong> ein und lädt <strong>alle Schriftarten ausschließlich lokal</strong> vom eigenen Server (keine externen Verbindungen zu Google Fonts oder Drittanbieter-CDNs).</p>
+      <p data-i18n-html="p4_2">Beim Abruf der Website verarbeitet der Hosting-Anbieter technisch notwendige Verbindungsdaten in Server-Logfiles (z.&nbsp;B. IP-Adresse, Zeitpunkt des Abrufs, angeforderte Datei, Browsertyp), um Auslieferung und IT-Sicherheit zu gewährleisten (Rechtsgrundlage: Art. 6 Abs. 1 lit. f DSGVO).</p>
 
-      <h2>5. Kontaktaufnahme per E-Mail</h2>
-      <p>Wenn Sie uns per E-Mail (<a href="mailto:contact@jetcore.de">contact@jetcore.de</a> oder <a href="mailto:support@jetcore.de">support@jetcore.de</a>) kontaktieren, werden Ihre Angaben ausschließlich zur Bearbeitung Ihres Anliegens verarbeitet (Art. 6 Abs. 1 lit. b bzw. lit. f DSGVO) und ohne Ihre Einwilligung nicht an Dritte weitergegeben.</p>
+      <h2 data-i18n="h5">5. Kontaktaufnahme per E-Mail</h2>
+      <p data-i18n-html="p5">Wenn Sie uns per E-Mail (<a href="mailto:contact@jetcore.de">contact@jetcore.de</a> oder <a href="mailto:support@jetcore.de">support@jetcore.de</a>) kontaktieren, werden Ihre Angaben ausschließlich zur Bearbeitung Ihres Anliegens verarbeitet (Art. 6 Abs. 1 lit. b bzw. lit. f DSGVO) und ohne Ihre Einwilligung nicht an Dritte weitergegeben.</p>
 
-      <h2>6. Ihre Rechte nach der DSGVO</h2>
-      <p>Ihnen stehen im Rahmen der gesetzlichen Vorgaben folgende Rechte zu: Recht auf Auskunft (Art. 15 DSGVO), Berichtigung (Art. 16 DSGVO), Löschung (Art. 17 DSGVO), Einschränkung der Verarbeitung (Art. 18 DSGVO), Datenübertragbarkeit (Art. 20 DSGVO), Widerspruch (Art. 21 DSGVO) sowie ein Beschwerderecht bei einer Datenschutz-Aufsichtsbehörde (Art. 77 DSGVO).</p>
+      <h2 data-i18n="h6">6. Ihre Rechte nach der DSGVO</h2>
+      <p data-i18n="p6">Ihnen stehen im Rahmen der gesetzlichen Vorgaben folgende Rechte zu: Recht auf Auskunft (Art. 15 DSGVO), Berichtigung (Art. 16 DSGVO), Löschung (Art. 17 DSGVO), Einschränkung der Verarbeitung (Art. 18 DSGVO), Datenübertragbarkeit (Art. 20 DSGVO), Widerspruch (Art. 21 DSGVO) sowie ein Beschwerderecht bei einer Datenschutz-Aufsichtsbehörde (Art. 77 DSGVO).</p>
 
-      <a href="index.html" class="back-link">&larr; Zurück zur Startseite</a>
+      <a href="index.html" class="back-link" data-i18n="back_home">&larr; Zurück zur Startseite</a>
     </div>
   </main>
 
@@ -318,10 +376,144 @@
     <div class="footer-inner">
       <span>&copy; 2026 <strong>JetCore</strong> &middot; jetcore.de</span>
       <div class="footer-links">
-        <a href="impressum.html">Impressum</a>
-        <a href="datenschutz.html" aria-current="page">Datenschutzerklärung</a>
+        <a href="impressum.html" data-i18n="footer_imprint">Impressum</a>
+        <a href="datenschutz.html" aria-current="page" data-i18n="footer_privacy">Datenschutzerklärung</a>
       </div>
     </div>
   </footer>
+
+  <script>
+    (() => {
+      const LANG_STORAGE_KEY = 'jetcore-lang';
+      const langBtns = Array.from(document.querySelectorAll('.lang-btn'));
+
+      const I18N = {
+        de: {
+          title: 'Datenschutzerklärung – JetCore',
+          nav_apps: 'Apps',
+          nav_principles: 'Prinzipien',
+          nav_contact: 'Kontakt',
+          nav_imprint: 'Impressum',
+          page_title: 'Datenschutzerklärung',
+          page_sub: 'Gültig für die Website jetcore.de sowie für alle Android-Apps von JetCore (DSGVO & Google Play).',
+          en_notice: '',
+          h1: '1. Verantwortlicher',
+          p1: 'Verantwortlich für die Datenverarbeitung auf dieser Website (<strong>jetcore.de</strong>) sowie in den von <strong>JetCore</strong> veröffentlichten Android-Applikationen im Sinne der Datenschutz-Grundverordnung (DSGVO) ist:<br /><strong>JetCore – Inh. Jan Trauernicht-Isibor</strong><br />Lindenstr. 29, 26123 Oldenburg, Deutschland<br />Telefon: <a href="tel:+4915679845009">+49 1567 9845009</a><br />E-Mail: <a href="mailto:contact@jetcore.de">contact@jetcore.de</a>',
+          h2: '2. Datenschutz-Grundsätze für alle JetCore Android-Apps',
+          p2: 'Alle Android-Applikationen von JetCore folgen konsequent den Prinzipien der Datensparsamkeit und einer <strong>Local-First</strong>-Architektur:',
+          li1: '<strong>Kein JetCore-Backend &amp; kein Benutzerkonto:</strong> Wir betreiben keine eigenen Server zur Speicherung Ihrer Dateien, Trinkprotokolle, Zertifikate oder Nutzungsstatistiken.',
+          li2: '<strong>Keine Werbung &amp; keine Analyse-SDKs:</strong> Unsere Apps enthalten weder Werbenetzwerke noch Tracking-, Profilbildungs- oder Drittanbieter-Telemetrie-Bibliotheken.',
+          li3: '<strong>Google Play Store &amp; In-App-Käufe:</strong> Downloads sowie optionale Pro-Upgrades werden eigenverantwortlich über Google Ireland Limited (Gordon House, Barrow Street, Dublin 4, Irland) gemäß der Google-Datenschutzerklärung abgewickelt.',
+          h3: '3. Datenschutzhinweise pro App',
+          app_tresorex_tag: 'Zero-Knowledge Tresor',
+          app_tresorex_p1: 'Sämtliche Tresor-Inhalte (Dateien, Fotos, Sprachnotizen, strukturierte Einträge) werden lokal auf Ihrem Endgerät mittels moderner Verschlüsselung (AES-256-GCM und Argon2id) sowie geräteseitiger Hardware-Sicherheit geschützt. Die optionale In-App-Kamera entfernt EXIF-/GPS-Metadaten und verschlüsselt direkt im Arbeitsspeicher ohne Speicherung in der System-Galerie.',
+          app_tresorex_p2: 'Ausschließlich wenn Sie optional den <strong>Cloud-Sync</strong> einrichten, kommuniziert Ihr Gerät direkt mit dem von Ihnen gewählten Speicheranbieter (z.&nbsp;B. WebDAV/Nextcloud, Seafile, Google Drive, Microsoft OneDrive, Dropbox oder lokaler Ordner). Es werden ausschließlich clientseitig verschlüsselte Dateien mit zufälligen, verschleierten Dateinamen übertragen – niemals Klartextdaten und niemals über Server von JetCore.',
+          app_certlynx_tag: 'SSL/TLS & X.509 Toolkit',
+          app_certlynx_p1: 'Zertifikats-Inspektion (PEM, DER, CSR, PKCS#12), lokaler Tresor, JSON-Backups sowie lokale Ablaufwarnungen erfolgen zu 100 % auf Ihrem Endgerät.',
+          app_certlynx_p2: 'Ausschließlich nach Ihrem ausdrücklichen <strong>Opt-In für die Live-URL-Prüfung</strong> baut CertLynx eine direkte TLS-/SNI-Verbindung von Ihrem Gerät zum angegebenen Host auf, um dessen Zertifikatskette auszulesen. Es werden keine Abfragen über JetCore geleitet.',
+          app_brainclear_tag: 'Digital Wellbeing',
+          app_brainclear_p1: 'BrainClear besitzt keine Internet-Berechtigung und arbeitet vollständig offline. Der Zugriff auf Android-Nutzungsstatistiken erfolgt ausschließlich lokal auf dem Endgerät zur Berechnung von Klarheits-Score, Fokus-Sessions und Streaks. Es verlassen zu keinem Zeitpunkt Nutzungsdaten Ihr Gerät.',
+          app_wassertracker_tag: '3D-Trinktracker',
+          app_wassertracker_p1: 'WasserTracker besitzt keine Internet-Berechtigung und arbeitet vollständig offline. Trinkprotokolle, Ihr 3D-Hain, Einstellungen sowie optionale CSV-/JSON-Exporte verbleiben ausschließlich auf Ihrem Gerät. Die Benachrichtigungs-Berechtigung dient rein lokalen Trinkerinnerungen.',
+          h4: '4. Datenverarbeitung beim Besuch dieser Website (jetcore.de)',
+          p4_1: 'Diese Website setzt <strong>keine Cookies</strong>, verwendet <strong>kein Tracking</strong>, bindet <strong>keine Analyse- oder Werbe-Skripte</strong> ein und lädt <strong>alle Schriftarten ausschließlich lokal</strong> vom eigenen Server (keine externen Verbindungen zu Google Fonts oder Drittanbieter-CDNs).',
+          p4_2: 'Beim Abruf der Website verarbeitet der Hosting-Anbieter technisch notwendige Verbindungsdaten in Server-Logfiles (z.&nbsp;B. IP-Adresse, Zeitpunkt des Abrufs, angeforderte Datei, Browsertyp), um Auslieferung und IT-Sicherheit zu gewährleisten (Rechtsgrundlage: Art. 6 Abs. 1 lit. f DSGVO).',
+          h5: '5. Kontaktaufnahme per E-Mail',
+          p5: 'Wenn Sie uns per E-Mail (<a href="mailto:contact@jetcore.de">contact@jetcore.de</a> oder <a href="mailto:support@jetcore.de">support@jetcore.de</a>) kontaktieren, werden Ihre Angaben ausschließlich zur Bearbeitung Ihres Anliegens verarbeitet (Art. 6 Abs. 1 lit. b bzw. lit. f DSGVO) und ohne Ihre Einwilligung nicht an Dritte weitergegeben.',
+          h6: '6. Ihre Rechte nach der DSGVO',
+          p6: 'Ihnen stehen im Rahmen der gesetzlichen Vorgaben folgende Rechte zu: Recht auf Auskunft (Art. 15 DSGVO), Berichtigung (Art. 16 DSGVO), Löschung (Art. 17 DSGVO), Einschränkung der Verarbeitung (Art. 18 DSGVO), Datenübertragbarkeit (Art. 20 DSGVO), Widerspruch (Art. 21 DSGVO) sowie ein Beschwerderecht bei einer Datenschutz-Aufsichtsbehörde (Art. 77 DSGVO).',
+          back_home: '← Zurück zur Startseite',
+          footer_imprint: 'Impressum',
+          footer_privacy: 'Datenschutzerklärung'
+        },
+        en: {
+          title: 'Privacy Policy – JetCore',
+          nav_apps: 'Apps',
+          nav_principles: 'Principles',
+          nav_contact: 'Contact',
+          nav_imprint: 'Imprint',
+          page_title: 'Privacy Policy',
+          page_sub: 'Applicable to the website jetcore.de and all Android apps published by JetCore (GDPR & Google Play).',
+          en_notice: 'This English translation is provided for convenience. In case of doubt, the German version is legally binding.',
+          h1: '1. Data Controller',
+          p1: 'The controller responsible for data processing on this website (<strong>jetcore.de</strong>) and in the Android applications published by <strong>JetCore</strong> within the meaning of the General Data Protection Regulation (GDPR) is:<br /><strong>JetCore – Owner: Jan Trauernicht-Isibor</strong><br />Lindenstr. 29, 26123 Oldenburg, Germany<br />Phone: <a href="tel:+4915679845009">+49 1567 9845009</a><br />Email: <a href="mailto:contact@jetcore.de">contact@jetcore.de</a>',
+          h2: '2. Privacy Principles for All JetCore Android Apps',
+          p2: 'All Android applications by JetCore strictly follow the principles of data minimization and a <strong>Local-First</strong> architecture:',
+          li1: '<strong>No JetCore Backend &amp; No User Account:</strong> We do not operate our own servers to store your files, hydration logs, certificates, or usage statistics.',
+          li2: '<strong>No Ads &amp; No Analytics SDKs:</strong> Our apps contain neither advertising networks nor tracking, profiling, or third-party telemetry libraries.',
+          li3: '<strong>Google Play Store &amp; In-App Purchases:</strong> Downloads and optional Pro upgrades are processed independently by Google Ireland Limited (Gordon House, Barrow Street, Dublin 4, Ireland) in accordance with the Google Privacy Policy.',
+          h3: '3. App-Specific Privacy Information',
+          app_tresorex_tag: 'Zero-Knowledge Vault',
+          app_tresorex_p1: 'All vault contents (files, photos, voice notes, structured entries) are protected locally on your device using modern encryption (AES-256-GCM and Argon2id) as well as device hardware security. The optional in-app camera strips EXIF/GPS metadata and encrypts directly in memory without saving to the system gallery.',
+          app_tresorex_p2: 'Only if you optionally configure <strong>Cloud Sync</strong> does your device communicate directly with your chosen storage provider (e.g., WebDAV/Nextcloud, Seafile, Google Drive, Microsoft OneDrive, Dropbox, or a local folder). Only client-side encrypted files with randomized, obfuscated filenames are transmitted — never plaintext data and never through JetCore servers.',
+          app_certlynx_tag: 'SSL/TLS & X.509 Toolkit',
+          app_certlynx_p1: 'Certificate inspection (PEM, DER, CSR, PKCS#12), local vault, JSON backups, and local expiration alerts run 100% on your device.',
+          app_certlynx_p2: 'Only after your explicit <strong>opt-in for live URL inspection</strong> does CertLynx establish a direct TLS/SNI connection from your device to the specified host to read its certificate chain. No queries are routed through JetCore.',
+          app_brainclear_tag: 'Digital Wellbeing',
+          app_brainclear_p1: 'BrainClear has no internet permission and works completely offline. Access to Android usage statistics happens exclusively locally on your device to calculate your Clarity Score, focus sessions, and streaks. No usage data ever leaves your device.',
+          app_wassertracker_tag: '3D Hydration Tracker',
+          app_wassertracker_p1: 'WasserTracker has no internet permission and works completely offline. Hydration logs, your 3D grove, settings, and optional CSV/JSON exports remain exclusively on your device. The notification permission is used solely for local hydration reminders.',
+          h4: '4. Data Processing When Visiting This Website (jetcore.de)',
+          p4_1: 'This website sets <strong>no cookies</strong>, uses <strong>no tracking</strong>, includes <strong>no analytics or advertising scripts</strong>, and loads <strong>all fonts exclusively locally</strong> from its own server (no external connections to Google Fonts or third-party CDNs).',
+          p4_2: 'When accessing the website, the hosting provider processes technically necessary connection data in server log files (e.g., IP address, timestamp, requested file, browser type) to ensure delivery and IT security (legal basis: Art. 6 (1) (f) GDPR).',
+          h5: '5. Contact by Email',
+          p5: 'If you contact us by email (<a href="mailto:contact@jetcore.de">contact@jetcore.de</a> or <a href="mailto:support@jetcore.de">support@jetcore.de</a>), your information will be processed solely to handle your inquiry (Art. 6 (1) (b) or (f) GDPR) and will not be shared with third parties without your consent.',
+          h6: '6. Your Rights Under the GDPR',
+          p6: 'Within the scope of applicable law, you have the following rights: right of access (Art. 15 GDPR), rectification (Art. 16 GDPR), erasure (Art. 17 GDPR), restriction of processing (Art. 18 GDPR), data portability (Art. 20 GDPR), objection (Art. 21 GDPR), as well as the right to lodge a complaint with a data protection supervisory authority (Art. 77 GDPR).',
+          back_home: '← Back to Home',
+          footer_imprint: 'Imprint',
+          footer_privacy: 'Privacy Policy'
+        }
+      };
+
+      function detectInitialLang() {
+        try {
+          const saved = window.localStorage.getItem(LANG_STORAGE_KEY);
+          if (saved === 'de' || saved === 'en') return saved;
+        } catch (_) {}
+        const langs = Array.isArray(navigator.languages) && navigator.languages.length
+          ? navigator.languages
+          : [navigator.language || ''];
+        for (const l of langs) {
+          const code = String(l || '').toLowerCase();
+          if (code.startsWith('de')) return 'de';
+          if (code.startsWith('en')) return 'en';
+        }
+        return 'en';
+      }
+
+      function applyLang(lang, persist = false) {
+        const currentLang = lang === 'en' ? 'en' : 'de';
+        const dict = I18N[currentLang];
+        document.documentElement.lang = currentLang;
+        document.title = dict.title;
+
+        document.querySelectorAll('[data-i18n]').forEach((el) => {
+          const key = el.getAttribute('data-i18n');
+          if (key in dict) el.textContent = dict[key];
+        });
+
+        document.querySelectorAll('[data-i18n-html]').forEach((el) => {
+          const key = el.getAttribute('data-i18n-html');
+          if (key in dict) el.innerHTML = dict[key];
+        });
+
+        langBtns.forEach((b) => {
+          const active = b.dataset.lang === currentLang;
+          b.classList.toggle('active', active);
+          b.setAttribute('aria-pressed', active ? 'true' : 'false');
+        });
+
+        if (persist) {
+          try {
+            window.localStorage.setItem(LANG_STORAGE_KEY, currentLang);
+          } catch (_) {}
+        }
+      }
+
+      langBtns.forEach((b) => b.addEventListener('click', () => applyLang(b.dataset.lang, true)));
+      applyLang(detectInitialLang());
+    })();
+  </script>
 </body>
 </html>

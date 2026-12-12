@@ -3234,7 +3234,24 @@
         }
       };
 
-      function applyLang(lang) {
+      const LANG_STORAGE_KEY = 'jetcore-lang';
+      function detectInitialLang() {
+        try {
+          const saved = window.localStorage.getItem(LANG_STORAGE_KEY);
+          if (saved === 'de' || saved === 'en') return saved;
+        } catch (_) {}
+        const langs = Array.isArray(navigator.languages) && navigator.languages.length
+          ? navigator.languages
+          : [navigator.language || ''];
+        for (const l of langs) {
+          const code = String(l || '').toLowerCase();
+          if (code.startsWith('de')) return 'de';
+          if (code.startsWith('en')) return 'en';
+        }
+        return 'en';
+      }
+
+      function applyLang(lang, persist = false) {
         currentLang = lang === 'en' ? 'en' : 'de';
         document.documentElement.lang = currentLang;
         const dict = I18N[currentLang];
@@ -3247,9 +3264,14 @@
           b.classList.toggle('active', active);
           b.setAttribute('aria-pressed', active ? 'true' : 'false');
         });
+        if (persist) {
+          try {
+            window.localStorage.setItem(LANG_STORAGE_KEY, currentLang);
+          } catch (_) {}
+        }
       }
 
-      langBtns.forEach((b) => b.addEventListener('click', () => applyLang(b.dataset.lang)));
+      langBtns.forEach((b) => b.addEventListener('click', () => applyLang(b.dataset.lang, true)));
 
       /* Drop-in screenshot detection */
       document.querySelectorAll('.screen img.shot').forEach((img) => {
@@ -3653,6 +3675,7 @@
       });
 
       /* Init */
+      applyLang(detectInitialLang());
       fit();
       applyChrome(0);
       triggerEntrance(0);
