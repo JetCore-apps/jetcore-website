@@ -10,7 +10,7 @@ The slider automatically detects them and replaces the built-in preview UI insid
 | 1 | **Tresorex** | `tresorex-1.png` | `tresorex-2.png` |
 | 2 | **BrainClear** | `brainclear-1.png` | `brainclear-2.png` |
 | 3 | **CertLynx** | `certlynx-1.png` | `certlynx-2.png` |
-| 4 | **WasserTracker** | `wassertracker-1.png` | `wassertracker-2.png` |
+| 1 | **Waterwoods** | `wassertracker-1.png` | `wassertracker-2.jpg` |
 
 ## Tips for Best Results
 

@@ -324,7 +324,7 @@
       --bezelEdge: rgba(34, 211, 238, .30);
     }
 
-    /* Slide 4 — WasserTracker */
+    /* Slide 4 — Waterwoods */
     .slide[data-app="wassertracker"] {
       --stage: #060b07;
       --ink: #eef5ef;
@@ -561,6 +561,36 @@
       color: #f8fafc;
       font-family: 'Inter', system-ui, sans-serif;
       z-index: 2;
+    }
+
+    .mock-upcoming {
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      gap: calc(10 * var(--u));
+    }
+
+    .mock-upcoming-q {
+      width: calc(64 * var(--u));
+      height: calc(64 * var(--u));
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      font-family: 'Archivo', 'Inter', sans-serif;
+      font-size: calc(34 * var(--u));
+      font-weight: 800;
+      color: var(--mockQColor, #94a3b8);
+      background: var(--mockAccentBg, rgba(255, 255, 255, .06));
+      border: 1px solid var(--mockAccentBorder, rgba(255, 255, 255, .14));
+      box-shadow: 0 0 calc(24 * var(--u)) var(--mockAccentBg, rgba(255, 255, 255, .06));
+    }
+
+    .mock-upcoming-label {
+      font-size: calc(10 * var(--u));
+      font-weight: 700;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      color: rgba(248, 250, 252, .68);
     }
 
     .mock-head {
@@ -2215,8 +2245,69 @@
        ===================================================================== -->
   <section class="hero" id="top" aria-roledescription="carousel" aria-label="JetCore Android Apps">
 
-    <!-- SLIDE 1: TRESOREX -->
-    <div class="slide is-on" data-index="0" data-app="tresorex" aria-label="Tresorex">
+    <!-- SLIDE 1: WATERWOODS -->
+    <div class="slide is-on" data-index="0" data-app="wassertracker" aria-label="Waterwoods">
+      <div class="art">
+        <div class="mv">
+          <div class="stage-bg"></div>
+          <div class="stage-floor"></div>
+          <div class="ambient-device l" aria-hidden="true"></div>
+          <div class="ambient-device r" aria-hidden="true"></div>
+
+          <div class="duo">
+            <div class="duo-shadow"></div>
+            <div class="float-chip c1"><i></i>Interaktives 3D</div>
+            <div class="float-chip c2"><i></i>9 Baumarten</div>
+            <div class="float-chip c3"><i></i>Eigener 3D-Hain</div>
+            <div class="float-chip c4"><i></i>CSV / JSON</div>
+
+            <div class="phone primary" data-fly-source="wassertracker">
+              <div class="screen">
+                <img class="shot" src="screenshots/wassertracker-1.png" alt="Waterwoods App Screenshot 1" />
+                <div class="mock-ui" style="background:linear-gradient(180deg,#08140e,#0e2219);">
+                  <div class="mock-head">
+                    <img class="mock-icon" src="assets/icon-waterwoods.jpeg" alt="" />
+                    <div>
+                      <div class="mock-title">Waterwoods</div>
+                      <div class="mock-sub">3D-Botanik-Trinktracker</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="phone secondary">
+              <div class="screen">
+                <img class="shot" src="screenshots/wassertracker-2.jpg" alt="Waterwoods App Screenshot 2" />
+                <div class="mock-ui"
+                  style="background:linear-gradient(180deg,#091610,#11261c);--mockAccentBg:rgba(110,231,183,.14);--mockAccentBorder:rgba(110,231,183,.32);">
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="copy">
+        <div class="tag-pill" data-i18n="s4_pill">3D-BOTANIK-TRINKTRACKER</div>
+        <h1 class="headline">
+          <span>WATER</span>
+          <span>WOODS</span>
+        </h1>
+        <p class="body-copy">
+          <span data-i18n="s4_b1">Mit jedem Glas Wasser wächst dein interaktiver 3D-Baum im eigenen Hain.</span>
+          <span data-i18n="s4_b2">9 Baumarten. Lokal &amp; werbefrei.</span>
+        </p>
+        <div class="actions">
+          <a href="#card-wassertracker" class="btn fill" data-scroll-app="wassertracker" data-i18n="hero_more">Mehr
+            erfahren</a>
+          <a href="datenschutz.html#wassertracker" class="btn line" data-i18n="app_privacy_link">Datenschutz</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- SLIDE 2: TRESOREX -->
+    <div class="slide" data-index="1" data-app="tresorex" aria-label="Tresorex">
       <div class="art">
         <div class="mv">
           <div class="stage-bg"></div>
@@ -2233,51 +2324,20 @@
 
             <div class="phone primary" data-fly-source="tresorex">
               <div class="screen">
-                <img class="shot" src="screenshots/tresorex-1.png" alt="Tresorex App Screenshot 1" />
-                <div class="mock-ui"
-                  style="background:linear-gradient(180deg,#08100d,#0e1b16);--mockAccentBg:rgba(34,197,94,.14);--mockAccentBorder:rgba(74,222,128,.35);">
-                  <div class="mock-head">
-                    <img class="mock-icon" src="assets/icon-tresorex.png" alt="" />
-                    <div>
-                      <div class="mock-title">Tresorex</div>
-                      <div class="mock-sub">Zero-Knowledge Tresor</div>
-                    </div>
-                  </div>
-                  <div class="mock-card accent">
-                    <div class="mock-kicker">HARDWARE-GESICHERT</div>
-                    <div class="mock-val">AES-256 · Argon2id</div>
-                    <div class="mock-meta">Dateinamen verschlüsselt · Local-First</div>
-                  </div>
-                  <div class="mock-row"><span>Reisepass_Scan.pdf</span><span class="mock-dot"
-                      style="background:#4ade80"></span></div>
-                  <div class="mock-row"><span>Backup_24w.txt</span><span class="mock-dot"
-                      style="background:#38bdf8"></span></div>
-                  <div class="mock-row"><span>Sprachnotiz_04.m4a</span><span class="mock-dot"
-                      style="background:#a78bfa"></span></div>
-                  <div class="mock-row"><span>SSH_Prod.ed25519</span><span class="mock-dot"
-                      style="background:#34d399"></span></div>
-                  <div class="mock-btn">Zero-Gallery Kamera</div>
+                <div class="mock-ui mock-upcoming"
+                  style="background:linear-gradient(180deg,#08100d,#0e1b16);--mockQColor:#4ade80;--mockAccentBg:rgba(34,197,94,.12);--mockAccentBorder:rgba(74,222,128,.3);">
+                  <div class="mock-upcoming-q">?</div>
+                  <div class="mock-upcoming-label">Coming Soon</div>
                 </div>
               </div>
             </div>
 
             <div class="phone secondary">
               <div class="screen">
-                <img class="shot" src="screenshots/tresorex-2.png" alt="Tresorex App Screenshot 2" />
-                <div class="mock-ui"
-                  style="background:linear-gradient(180deg,#09120f,#101d18);--mockAccentBg:rgba(34,197,94,.12);--mockAccentBorder:rgba(74,222,128,.28);">
-                  <div class="mock-kicker">ZERO-KNOWLEDGE SYNC</div>
-                  <div class="mock-val">Eigene Cloud</div>
-                  <div class="mock-card accent">
-                    <div class="mock-meta" style="margin-top:0;opacity:.85;">WebDAV · Seafile · Drive</div>
-                    <div class="mock-meta">Vor Upload verschlüsselt</div>
-                  </div>
-                  <div class="mock-row"><span>Biometrie-Sperre</span><span
-                      style="color:#4ade80;font-weight:700;">AN</span></div>
-                  <div class="mock-row"><span>App-Tarnung</span><span style="color:#4ade80;font-weight:700;">AN</span>
-                  </div>
-                  <div class="mock-row"><span>24-Wörter-Backup</span><span
-                      style="color:#4ade80;font-weight:700;">OK</span></div>
+                <div class="mock-ui mock-upcoming"
+                  style="background:linear-gradient(180deg,#09120f,#101d18);--mockQColor:#4ade80;--mockAccentBg:rgba(34,197,94,.10);--mockAccentBorder:rgba(74,222,128,.24);">
+                  <div class="mock-upcoming-q">?</div>
+                  <div class="mock-upcoming-label">Upcoming</div>
                 </div>
               </div>
             </div>
@@ -2287,10 +2347,10 @@
 
       <div class="copy">
         <div class="tag-pill" data-i18n="s1_pill">ZERO-KNOWLEDGE TRESOR</div>
-        <h1 class="headline">
+        <h2 class="headline">
           <span>TRESOREX</span>
           <span>VAULT</span>
-        </h1>
+        </h2>
         <p class="body-copy">
           <span data-i18n="s1_b1">Clientseitige AES-256-Verschlüsselung für Dateien, Fotos und Sprachnotizen.</span>
           <span data-i18n="s1_b2">Zero-Gallery Kamera. Deine eigene Cloud.</span>
@@ -2302,8 +2362,8 @@
       </div>
     </div>
 
-    <!-- SLIDE 2: BRAINCLEAR -->
-    <div class="slide" data-index="1" data-app="brainclear" aria-label="BrainClear">
+    <!-- SLIDE 3: BRAINCLEAR -->
+    <div class="slide" data-index="2" data-app="brainclear" aria-label="BrainClear">
       <div class="art">
         <div class="mv">
           <div class="stage-bg"></div>
@@ -2320,43 +2380,20 @@
 
             <div class="phone primary" data-fly-source="brainclear">
               <div class="screen">
-                <img class="shot" src="screenshots/brainclear-1.png" alt="BrainClear App Screenshot 1" />
-                <div class="mock-ui" style="background:linear-gradient(180deg,#0b1320,#141d31);">
-                  <div class="mock-head">
-                    <img class="mock-icon" src="assets/icon-brainclear.svg" alt="" />
-                    <div>
-                      <div class="mock-title">BrainClear</div>
-                      <div class="mock-sub">100 % Offline Fokus</div>
-                    </div>
-                  </div>
-                  <div class="mock-ring">
-                    <strong>88%</strong>
-                    <span>KLARHEIT</span>
-                  </div>
-                  <div class="mock-row"><span>Bildschirmzeit</span><span style="color:#34d399;font-weight:700;">1h
-                      42m</span></div>
-                  <div class="mock-row"><span>Fokus-Streak</span><span style="color:#60a5fa;font-weight:700;">14
-                      Tage</span></div>
-                  <div class="mock-btn" style="background:#34d399;color:#041812;">Fokus-Session starten</div>
+                <div class="mock-ui mock-upcoming"
+                  style="background:linear-gradient(180deg,#0b1320,#141d31);--mockQColor:#60a5fa;--mockAccentBg:rgba(96,165,250,.12);--mockAccentBorder:rgba(96,165,250,.3);">
+                  <div class="mock-upcoming-q">?</div>
+                  <div class="mock-upcoming-label">Coming Soon</div>
                 </div>
               </div>
             </div>
 
             <div class="phone secondary">
               <div class="screen">
-                <img class="shot" src="screenshots/brainclear-2.png" alt="BrainClear App Screenshot 2" />
-                <div class="mock-ui" style="background:linear-gradient(180deg,#0f172a,#1b1f3b);">
-                  <div class="mock-kicker" style="color:#60a5fa;">PLANETEN-REISE</div>
-                  <div class="mock-val">Orbit 07 · Azur</div>
-                  <div class="mock-tree"
-                    style="background:radial-gradient(circle at 50% 50%, rgba(96,165,250,.45), rgba(15,23,42,.9) 70%);border-color:rgba(96,165,250,.28);">
-                    <div
-                      style="width:calc(52*var(--u));height:calc(52*var(--u));border-radius:50%;background:linear-gradient(135deg,#34d399,#3b82f6);box-shadow:0 0 calc(20*var(--u)) rgba(56,189,248,.45);">
-                    </div>
-                    <div class="mock-meta" style="opacity:.85;">18 animierte Welten</div>
-                  </div>
-                  <div class="mock-row"><span>Atem-Reset</span><span style="color:#34d399;font-weight:700;">4-7-8</span>
-                  </div>
+                <div class="mock-ui mock-upcoming"
+                  style="background:linear-gradient(180deg,#0f172a,#1b1f3b);--mockQColor:#60a5fa;--mockAccentBg:rgba(96,165,250,.10);--mockAccentBorder:rgba(96,165,250,.24);">
+                  <div class="mock-upcoming-q">?</div>
+                  <div class="mock-upcoming-label">Upcoming</div>
                 </div>
               </div>
             </div>
@@ -2382,8 +2419,8 @@
       </div>
     </div>
 
-    <!-- SLIDE 3: CERTLYNX -->
-    <div class="slide" data-index="2" data-app="certlynx" aria-label="CertLynx">
+    <!-- SLIDE 4: CERTLYNX -->
+    <div class="slide" data-index="3" data-app="certlynx" aria-label="CertLynx">
       <div class="art">
         <div class="mv">
           <div class="stage-bg"></div>
@@ -2400,47 +2437,20 @@
 
             <div class="phone primary" data-fly-source="certlynx">
               <div class="screen">
-                <img class="shot" src="screenshots/certlynx-1.png" alt="CertLynx App Screenshot 1" />
-                <div class="mock-ui"
-                  style="background:linear-gradient(180deg,#080f1b,#0e1b2d);--mockAccentBg:rgba(34,211,238,.12);--mockAccentBorder:rgba(34,211,238,.36);">
-                  <div class="mock-head">
-                    <img class="mock-icon" src="assets/icon-certlynx.png" alt="" />
-                    <div>
-                      <div class="mock-title">CertLynx</div>
-                      <div class="mock-sub">SSL/TLS &amp; X.509 Toolkit</div>
-                    </div>
-                  </div>
-                  <div class="mock-card accent">
-                    <div class="mock-kicker">LIVE SNI · TLS 1.3</div>
-                    <div class="mock-val">jetcore.de</div>
-                    <div class="mock-meta" style="color:#4ade80;opacity:1;">Gültig · System-Trust · 82 Tage</div>
-                  </div>
-                  <div class="mock-row"><span>Root CA</span><span style="color:#22d3ee;">ISRG X1</span></div>
-                  <div class="mock-row"><span>Leaf Key</span><span style="color:#22d3ee;">ECDSA P-256</span></div>
-                  <div class="mock-card">
-                    <div class="mock-mono">SHA-256: 9F:4A:2C:81:E7</div>
-                    <div class="mock-mono">pin-sha256="x9K3vL8..."</div>
-                  </div>
-                  <div class="mock-btn">Lokale Datei prüfen</div>
+                <div class="mock-ui mock-upcoming"
+                  style="background:linear-gradient(180deg,#080f1b,#0e1b2d);--mockQColor:#22d3ee;--mockAccentBg:rgba(34,211,238,.12);--mockAccentBorder:rgba(34,211,238,.3);">
+                  <div class="mock-upcoming-q">?</div>
+                  <div class="mock-upcoming-label">Coming Soon</div>
                 </div>
               </div>
             </div>
 
             <div class="phone secondary">
               <div class="screen">
-                <img class="shot" src="screenshots/certlynx-2.png" alt="CertLynx App Screenshot 2" />
-                <div class="mock-ui"
-                  style="background:linear-gradient(180deg,#091220,#0f1f33);--mockAccentBg:rgba(34,211,238,.12);--mockAccentBorder:rgba(34,211,238,.32);">
-                  <div class="mock-kicker">ZERTIFIKATS-TRESOR</div>
-                  <div class="mock-val">PEM · DER · P12</div>
-                  <div class="mock-row"><span>Key-Matcher</span><span
-                      style="color:#4ade80;font-weight:700;">MATCH</span></div>
-                  <div class="mock-row"><span>Konverter</span><span style="color:#22d3ee;">PEM→DER</span></div>
-                  <div class="mock-row"><span>SANs-Check</span><span style="color:#4ade80;font-weight:700;">3 OK</span>
-                  </div>
-                  <div class="mock-card accent" style="margin-top:auto;">
-                    <div class="mock-meta" style="margin-top:0;opacity:.9;">Anonymisiert · Opt-In Netz</div>
-                  </div>
+                <div class="mock-ui mock-upcoming"
+                  style="background:linear-gradient(180deg,#091220,#0f1f33);--mockQColor:#22d3ee;--mockAccentBg:rgba(34,211,238,.10);--mockAccentBorder:rgba(34,211,238,.24);">
+                  <div class="mock-upcoming-q">?</div>
+                  <div class="mock-upcoming-label">Upcoming</div>
                 </div>
               </div>
             </div>
@@ -2465,90 +2475,6 @@
       </div>
     </div>
 
-    <!-- SLIDE 4: WASSERTRACKER -->
-    <div class="slide" data-index="3" data-app="wassertracker" aria-label="WasserTracker">
-      <div class="art">
-        <div class="mv">
-          <div class="stage-bg"></div>
-          <div class="stage-floor"></div>
-          <div class="ambient-device l" aria-hidden="true"></div>
-          <div class="ambient-device r" aria-hidden="true"></div>
-
-          <div class="duo">
-            <div class="duo-shadow"></div>
-            <div class="float-chip c1"><i></i>Interaktives 3D</div>
-            <div class="float-chip c2"><i></i>9 Baumarten</div>
-            <div class="float-chip c3"><i></i>Eigener 3D-Hain</div>
-            <div class="float-chip c4"><i></i>CSV / JSON</div>
-
-            <div class="phone primary" data-fly-source="wassertracker">
-              <div class="screen">
-                <img class="shot" src="screenshots/wassertracker-1.png" alt="WasserTracker App Screenshot 1" />
-                <div class="mock-ui" style="background:linear-gradient(180deg,#08140e,#0e2219);">
-                  <div class="mock-head">
-                    <img class="mock-icon" src="assets/icon-waterwoods.jpeg" alt="" />
-                    <div>
-                      <div class="mock-title">WasserTracker</div>
-                      <div class="mock-sub">3D-Botanik-Trinktracker</div>
-                    </div>
-                  </div>
-                  <div class="mock-tree">
-                    <svg width="56" height="68" viewBox="0 0 64 76" fill="none" aria-hidden="true"
-                      style="width:calc(52*var(--u));height:auto;">
-                      <path d="M32 68V34" stroke="#854d0e" stroke-width="5" stroke-linecap="round" />
-                      <circle cx="32" cy="24" r="18" fill="#34d399" fill-opacity=".85" />
-                      <circle cx="20" cy="30" r="12" fill="#10b981" fill-opacity=".85" />
-                      <circle cx="44" cy="30" r="12" fill="#6ee7b7" fill-opacity=".85" />
-                    </svg>
-                    <div class="mock-val">2,1 / 2,5 L</div>
-                    <div class="mock-meta">Stufe 6 · Volle Krone</div>
-                  </div>
-                  <div class="mock-btn">+ 250 ml Wasser</div>
-                </div>
-              </div>
-            </div>
-
-            <div class="phone secondary">
-              <div class="screen">
-                <img class="shot" src="screenshots/wassertracker-2.jpg" alt="WasserTracker App Screenshot 2" />
-                <div class="mock-ui"
-                  style="background:linear-gradient(180deg,#091610,#11261c);--mockAccentBg:rgba(110,231,183,.14);--mockAccentBorder:rgba(110,231,183,.32);">
-                  <div class="mock-kicker">DEIN 3D-HAIN</div>
-                  <div class="mock-val">18 Bäume gewachsen</div>
-                  <div class="mock-row"><span>Tageshimmel</span><span style="color:#6ee7b7;font-weight:700;">LIVE</span>
-                  </div>
-                  <div class="mock-row"><span>Foto-Studio</span><span style="color:#6ee7b7;font-weight:700;">3D</span>
-                  </div>
-                  <div class="mock-row"><span>Widgets</span><span style="color:#6ee7b7;font-weight:700;">4×2</span>
-                  </div>
-                  <div class="mock-card accent" style="margin-top:auto;">
-                    <div class="mock-meta" style="margin-top:0;opacity:.9;">Kein Account · Lokal &amp; Anonymisiert</div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div class="copy">
-        <div class="tag-pill" data-i18n="s4_pill">3D-BOTANIK-TRINKTRACKER</div>
-        <h2 class="headline">
-          <span>WASSER</span>
-          <span>TRACKER</span>
-        </h2>
-        <p class="body-copy">
-          <span data-i18n="s4_b1">Mit jedem Glas Wasser wächst dein interaktiver 3D-Baum im eigenen Hain.</span>
-          <span data-i18n="s4_b2">9 Baumarten. Lokal &amp; werbefrei.</span>
-        </p>
-        <div class="actions">
-          <a href="#card-wassertracker" class="btn fill" data-scroll-app="wassertracker" data-i18n="hero_more">Mehr
-            erfahren</a>
-          <a href="datenschutz.html#wassertracker" class="btn line" data-i18n="app_privacy_link">Datenschutz</a>
-        </div>
-      </div>
-    </div>
-
     <!-- SIDE ARROWS -->
     <button type="button" class="arrow" id="prev" aria-label="Vorherige App">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"
@@ -2566,11 +2492,10 @@
 
     <!-- SLIDE DASHES -->
     <div id="dashes" role="tablist" aria-label="App auswählen">
-      <button type="button" class="dash" role="tab" aria-selected="true" aria-label="Tresorex" data-to="0"></button>
-      <button type="button" class="dash" role="tab" aria-selected="false" aria-label="BrainClear" data-to="1"></button>
-      <button type="button" class="dash" role="tab" aria-selected="false" aria-label="CertLynx" data-to="2"></button>
-      <button type="button" class="dash" role="tab" aria-selected="false" aria-label="WasserTracker"
-        data-to="3"></button>
+      <button type="button" class="dash" role="tab" aria-selected="true" aria-label="Waterwoods" data-to="0"></button>
+      <button type="button" class="dash" role="tab" aria-selected="false" aria-label="Tresorex" data-to="1"></button>
+      <button type="button" class="dash" role="tab" aria-selected="false" aria-label="BrainClear" data-to="2"></button>
+      <button type="button" class="dash" role="tab" aria-selected="false" aria-label="CertLynx" data-to="3"></button>
     </div>
 
     <!-- SCROLL HINT -->
@@ -2604,7 +2529,7 @@
             <li class="ticker-item"><img src="assets/icon-brainclear.svg" alt="" /><span>BrainClear</span></li>
             <li class="ticker-item"><span class="ticker-dot"></span><span data-i18n="tk_local">Local-First
                 Architektur</span></li>
-            <li class="ticker-item"><img src="assets/icon-waterwoods.jpeg" alt="" /><span>WasserTracker</span></li>
+            <li class="ticker-item"><img src="assets/icon-waterwoods.jpeg" alt="" /><span>Waterwoods</span></li>
             <li class="ticker-item"><span class="ticker-dot"></span><span data-i18n="tk_noserver">Kein Account-Zwang</span></li>
           </ul>
           <ul class="ticker-list" aria-hidden="true">
@@ -2617,7 +2542,7 @@
             <li class="ticker-item"><img src="assets/icon-brainclear.svg" alt="" /><span>BrainClear</span></li>
             <li class="ticker-item"><span class="ticker-dot"></span><span data-i18n="tk_local">Local-First
                 Architektur</span></li>
-            <li class="ticker-item"><img src="assets/icon-waterwoods.jpeg" alt="" /><span>WasserTracker</span></li>
+            <li class="ticker-item"><img src="assets/icon-waterwoods.jpeg" alt="" /><span>Waterwoods</span></li>
             <li class="ticker-item"><span class="ticker-dot"></span><span data-i18n="tk_noserver">Kein Account-Zwang</span></li>
           </ul>
         </div>
@@ -2652,6 +2577,18 @@
           </div>
 
           <div class="showcase-deck">
+            <a href="#card-wassertracker" class="deck-card" data-scroll-app="wassertracker"
+              data-app-accent="wassertracker">
+              <div class="deck-card-top">
+                <img src="assets/icon-waterwoods.jpeg" alt="Waterwoods Icon" />
+                <div>
+                  <div class="deck-card-name">Waterwoods</div>
+                  <div class="deck-card-sub" data-i18n="tile_wassertracker">3D-Trinktracker &amp; Hain</div>
+                </div>
+              </div>
+              <span class="deck-card-tag" data-i18n="tag_3d">Interaktives 3D</span>
+            </a>
+
             <a href="#card-tresorex" class="deck-card" data-scroll-app="tresorex" data-app-accent="tresorex">
               <div class="deck-card-top">
                 <img src="assets/icon-tresorex.png" alt="Tresorex Icon" />
@@ -2683,18 +2620,6 @@
                 </div>
               </div>
               <span class="deck-card-tag" data-i18n="tag_offline">100 % Offline</span>
-            </a>
-
-            <a href="#card-wassertracker" class="deck-card" data-scroll-app="wassertracker"
-              data-app-accent="wassertracker">
-              <div class="deck-card-top">
-                <img src="assets/icon-waterwoods.jpeg" alt="WasserTracker Icon" />
-                <div>
-                  <div class="deck-card-name">WasserTracker</div>
-                  <div class="deck-card-sub" data-i18n="tile_wassertracker">3D-Trinktracker &amp; Hain</div>
-                </div>
-              </div>
-              <span class="deck-card-tag" data-i18n="tag_3d">Interaktives 3D</span>
             </a>
           </div>
         </div>
@@ -2792,7 +2717,7 @@
             </div>
 
             <div class="app-footer">
-              <button type="button" class="btn-card-detail" data-jump-slide="0">
+              <button type="button" class="btn-card-detail" data-jump-slide="1">
                 <span>Im Slider zeigen</span>
                 <span aria-hidden="true">&uarr;</span>
               </button>
@@ -2858,7 +2783,7 @@
             </div>
 
             <div class="app-footer">
-              <button type="button" class="btn-card-detail" data-jump-slide="2">
+              <button type="button" class="btn-card-detail" data-jump-slide="3">
                 <span>Im Slider zeigen</span>
                 <span aria-hidden="true">&uarr;</span>
               </button>
@@ -2925,7 +2850,7 @@
             </div>
 
             <div class="app-footer">
-              <button type="button" class="btn-card-detail" data-jump-slide="1">
+              <button type="button" class="btn-card-detail" data-jump-slide="2">
                 <span>Im Slider zeigen</span>
                 <span aria-hidden="true">&uarr;</span>
               </button>
@@ -2935,19 +2860,19 @@
             </div>
           </article>
 
-          <!-- 4. WasserTracker -->
+          <!-- 4. Waterwoods -->
           <article id="card-wassertracker" class="app-card" data-category="wellbeing" data-app-id="wassertracker"
             data-app-accent="wassertracker">
             <div>
               <div class="app-card-head">
                 <div class="app-identity">
                   <div class="app-icon-frame">
-                    <img src="assets/icon-waterwoods.jpeg" alt="WasserTracker App Icon" width="64" height="64"
+                    <img src="assets/icon-waterwoods.jpeg" alt="Waterwoods App Icon" width="64" height="64"
                       loading="lazy" />
                   </div>
                   <div>
                     <div class="app-category">Gesundheit &amp; Gewohnheiten</div>
-                    <h3 class="card-title">WasserTracker</h3>
+                    <h3 class="card-title">Waterwoods</h3>
                     <div class="app-tagline">3D-Botanik-Trinktracker mit eigenem Hain</div>
                   </div>
                 </div>
@@ -2992,7 +2917,7 @@
             </div>
 
             <div class="app-footer">
-              <button type="button" class="btn-card-detail" data-jump-slide="3">
+              <button type="button" class="btn-card-detail" data-jump-slide="0">
                 <span>Im Slider zeigen</span>
                 <span aria-hidden="true">&uarr;</span>
               </button>
@@ -3069,7 +2994,7 @@
             <div class="section-eyebrow" data-i18n="contact_eyebrow">Kontakt</div>
             <h2 class="section-title" data-i18n="contact_title">Anfragen &amp; App-Support</h2>
             <p class="section-desc" data-i18n="contact_desc">
-              Fragen zu Tresorex, CertLynx, BrainClear oder WasserTracker, technisches Feedback oder geschäftliche
+              Fragen zu Tresorex, CertLynx, BrainClear oder Waterwoods, technisches Feedback oder geschäftliche
               Anfragen? Wir sind direkt per E-Mail erreichbar.
             </p>
           </div>
@@ -3178,7 +3103,7 @@
           arch_zero_mid: 'Anonymisierte Backends', arch_zero_sub: 'Kein Account · Kein Ad-Tracking',
           arch_target: 'Dein Ziel (optional)', arch_target_sub: 'Eigene Cloud / Wunsch-Host',
           contact_eyebrow: 'Kontakt', contact_title: 'Anfragen & App-Support',
-          contact_desc: 'Fragen zu Tresorex, CertLynx, BrainClear oder WasserTracker, technisches Feedback oder geschäftliche Anfragen? Wir sind direkt per E-Mail erreichbar.',
+          contact_desc: 'Fragen zu Tresorex, CertLynx, BrainClear oder Waterwoods, technisches Feedback oder geschäftliche Anfragen? Wir sind direkt per E-Mail erreichbar.',
           contact_general_title: 'Allgemeine Anfragen', contact_general_desc: 'Für geschäftliche Nachrichten, Partnerschaften, Presse und allgemeine Rückfragen zum Studio.',
           contact_support_title: 'Technischer App-Support', contact_support_desc: 'Hilfe zu unseren Android-Apps, Fehlerberichte, Datenschutzanfragen oder Funktionswünsche.',
           btn_copy: 'Kopieren', btn_copied: 'Kopiert ✓',
@@ -3213,7 +3138,7 @@
           arch_zero_mid: 'Anonymized Backends', arch_zero_sub: 'No Account · No Ad Tracking',
           arch_target: 'Your Target (Optional)', arch_target_sub: 'Own Cloud / Chosen Host',
           contact_eyebrow: 'Contact', contact_title: 'Inquiries & App Support',
-          contact_desc: 'Questions about Tresorex, CertLynx, BrainClear, or WasserTracker, technical feedback, or business inquiries? Reach us directly by email.',
+          contact_desc: 'Questions about Tresorex, CertLynx, BrainClear, or Waterwoods, technical feedback, or business inquiries? Reach us directly by email.',
           contact_general_title: 'General Inquiries', contact_general_desc: 'For business messages, partnerships, press, and general questions about the studio.',
           contact_support_title: 'Technical App Support', contact_support_desc: 'Help with our Android apps, bug reports, privacy requests, or feature suggestions.',
           btn_copy: 'Copy', btn_copied: 'Copied ✓',
