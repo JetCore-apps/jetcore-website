@@ -5,9 +5,9 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <meta name="description"
-    content="JetCore – Apps ohne Werbung, ohne Konto, ohne Ballast. Durchdachte Android- &amp; geplante iOS-Apps für Sicherheit, IT, Fokus und Gesundheit – lokal und datensparsam." />
+    content="JetCore: Apps ohne Werbung, ohne Konto, ohne Ballast. Durchdachte Android- &amp; geplante iOS-Apps für Sicherheit, IT, Fokus und Gesundheit, lokal und datensparsam." />
   <meta name="theme-color" content="#050a08" />
-  <title>JetCore — Apps ohne Werbung, ohne Konto, ohne Ballast</title>
+  <title>JetCore | Apps ohne Werbung, ohne Konto, ohne Ballast</title>
 
   <link rel="canonical" href="https://jetcore.de/" />
   <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png" />
@@ -18,17 +18,17 @@
   <meta property="og:locale" content="de_DE" />
   <meta property="og:locale:alternate" content="en_US" />
   <meta property="og:url" content="https://jetcore.de/" />
-  <meta property="og:title" content="JetCore — Apps ohne Werbung, ohne Konto, ohne Ballast" />
+  <meta property="og:title" content="JetCore | Apps ohne Werbung, ohne Konto, ohne Ballast" />
   <meta property="og:description"
     content="Schluss mit Pop-ups, Kontozwang und Datensammelei. Lokale Alltags-Apps für Android &amp; geplantes iOS: Waterwoods, Tresorex, CertLynx &amp; BrainClear." />
   <meta property="og:image" content="https://jetcore.de/assets/og-image.jpg" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
-  <meta property="og:image:alt" content="JetCore — Apps ohne Werbung, ohne Konto, ohne Ballast" />
+  <meta property="og:image:alt" content="JetCore: Apps ohne Werbung, ohne Konto, ohne Ballast" />
 
   <!-- Twitter / X Card -->
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="JetCore — Apps ohne Werbung, ohne Konto, ohne Ballast" />
+  <meta name="twitter:title" content="JetCore | Apps ohne Werbung, ohne Konto, ohne Ballast" />
   <meta name="twitter:description"
     content="Schluss mit Pop-ups, Kontozwang und Datensammelei. Lokale Alltags-Apps für Android &amp; geplantes iOS." />
   <meta name="twitter:image" content="https://jetcore.de/assets/og-image.jpg" />
@@ -41,7 +41,7 @@
       "name": "JetCore",
       "url": "https://jetcore.de/",
       "logo": "https://jetcore.de/assets/apple-touch-icon.png",
-      "description": "Unabhängiges App-Studio: Apps ohne Werbung, ohne Konto, ohne Ballast – lokal auf deinem Gerät.",
+      "description": "Unabhängiges App-Studio: Apps ohne Werbung, ohne Konto, ohne Ballast, lokal auf deinem Gerät.",
       "email": "contact@jetcore.de",
       "sameAs": [
         "https://waterwoods.app/"
@@ -105,6 +105,33 @@
       border: 0;
     }
 
+    .skip-link {
+      position: fixed;
+      top: 12px;
+      left: 12px;
+      z-index: 100;
+      padding: 10px 16px;
+      border-radius: 999px;
+      background: var(--accent, #4ade80);
+      color: var(--accent-ink, #05140b);
+      font-family: 'Inter', system-ui, sans-serif;
+      font-size: 13.5px;
+      font-weight: 600;
+      transform: translateY(-200%);
+      transition: transform .2s ease;
+    }
+
+    .skip-link:focus-visible {
+      transform: translateY(0);
+      outline: 2px solid #ffffff;
+      outline-offset: 2px;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--accent, #4ade80);
+      outline-offset: 2px;
+    }
+
     /* =====================================================================
        FIXED GLOBAL NAV (ADAPTS TO HERO SLIDE & LIGHT FROST ON SCROLL)
        ===================================================================== */
@@ -119,8 +146,8 @@
       --accent-soft: rgba(74, 222, 128, .13);
       --accent-border: rgba(74, 222, 128, .30);
       --site-ink: #eef4fa;
-      --site-muted: rgba(226, 236, 248, .66);
-      --site-soft: rgba(226, 236, 248, .44);
+      --site-muted: rgba(226, 236, 248, .72);
+      --site-soft: rgba(226, 236, 248, .62);
       --site-bg: #060a0e;
       --site-surface: #0d131b;
       --site-panel: #101722;
@@ -197,11 +224,11 @@
     .nav-links {
       position: absolute;
       left: 50%;
-      top: calc(30.5 * var(--nu));
+      top: calc(20 * var(--nu));
       transform: translateX(calc(-174 * var(--nu)));
       display: flex;
       align-items: center;
-      gap: calc(44 * var(--nu));
+      gap: calc(36 * var(--nu));
       font-family: 'Inter', system-ui, sans-serif;
       font-weight: 500;
       font-size: calc(13.5 * var(--nu));
@@ -209,12 +236,17 @@
     }
 
     .nav-links a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 36px;
+      padding: 6px 4px;
       opacity: .96;
-      transition: opacity .2s ease;
+      transition: opacity .2s ease, transform .22s cubic-bezier(.2, .7, .2, 1);
     }
 
     .nav-links a:hover {
-      opacity: .6;
+      opacity: .7;
+      transform: translateY(-1px);
     }
 
     .lang-switch {
@@ -243,11 +275,16 @@
       border-radius: 999px;
       color: inherit;
       opacity: .72;
-      transition: background-color .3s ease, color .3s ease, opacity .2s ease;
+      transition: background-color .3s ease, color .3s ease, opacity .2s ease, transform .2s cubic-bezier(.2, .7, .2, 1);
     }
 
     .lang-btn:hover {
       opacity: 1;
+      transform: scale(1.04);
+    }
+
+    .lang-btn:active {
+      transform: scale(0.97);
     }
 
     .lang-btn.active {
@@ -599,8 +636,7 @@
     }
 
     .screen.has-shot .mock-ui {
-      opacity: 0;
-      pointer-events: none;
+      display: none;
     }
 
     .mock-ui {
@@ -1051,17 +1087,29 @@
     .dash {
       position: relative;
       width: calc(46 * var(--u));
+      height: 24px;
+      display: inline-flex;
+      align-items: center;
+      background: transparent;
+      border: 0;
+      padding: 0;
+      opacity: .36;
+      transition: opacity .35s ease, transform .2s ease;
+    }
+
+    .dash::before {
+      content: "";
+      display: block;
+      width: 100%;
       height: max(3px, calc(4 * var(--u)));
       border-radius: 999px;
       background: var(--navInk);
-      opacity: .32;
-      transition: opacity .45s ease, background-color .45s ease;
+      transition: background-color .45s ease, transform .2s ease;
     }
 
-    .dash::after {
-      content: "";
-      position: absolute;
-      inset: -10px 0;
+    .dash:hover {
+      opacity: .78;
+      transform: translateY(-1px);
     }
 
     .dash[aria-selected="true"] {
@@ -1474,12 +1522,13 @@
       font-size: calc(15 * var(--su));
       font-weight: 500;
       color: var(--site-muted);
-      transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+      transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease, transform 0.22s cubic-bezier(.2, .7, .2, 1), filter 0.22s ease;
     }
 
     .filter-btn:hover {
       background: rgba(255, 255, 255, .10);
       color: #ffffff;
+      transform: translateY(-1px);
     }
 
     .filter-btn.active {
@@ -1487,6 +1536,13 @@
       color: var(--accent-ink);
       border-color: var(--accent);
       font-weight: 600;
+    }
+
+    .filter-btn.active:hover {
+      background: var(--accent);
+      color: var(--accent-ink);
+      filter: brightness(1.08);
+      transform: translateY(-1px);
     }
 
     .filter-count {
@@ -1537,13 +1593,14 @@
       justify-content: space-between;
       gap: calc(16 * var(--su));
       margin-bottom: calc(20 * var(--su));
-      flex-wrap: wrap;
+      flex-wrap: nowrap;
     }
 
     .app-identity {
       display: flex;
       align-items: center;
       gap: calc(16 * var(--su));
+      min-width: 0;
     }
 
     .app-icon-frame {
@@ -1598,6 +1655,7 @@
       font-size: calc(12.5 * var(--su));
       font-weight: 500;
       white-space: nowrap;
+      flex-shrink: 0;
     }
 
     .card-text {
@@ -1696,15 +1754,18 @@
     .link-subtle {
       display: inline-flex;
       align-items: center;
+      min-height: 36px;
+      padding: 6px 2px;
       gap: calc(6 * var(--su));
       font-size: calc(14 * var(--su));
       font-weight: 500;
       color: var(--site-muted);
-      transition: color 0.2s ease;
+      transition: color 0.2s ease, transform 0.2s ease;
     }
 
     .link-subtle:hover {
       color: var(--card-accent);
+      transform: translateY(-1px);
     }
 
     /* Section 5 — Principles & Zero-Server Architecture */
@@ -1978,32 +2039,68 @@
 
     .hero.sm #dashes {
       top: auto;
-      bottom: 24px;
+      bottom: 20px;
       gap: 7px;
     }
 
     .hero.sm .dash {
       width: 34px;
+      height: 24px;
+    }
+
+    .hero.sm .dash::before {
       height: 3px;
     }
 
     .hero.sm .arrow {
-      width: 40px;
-      height: 40px;
-      top: calc(var(--oy) + 300 * var(--u));
+      width: 38px;
+      height: 38px;
+      top: auto;
+      bottom: 13px;
+      transform: none;
     }
 
     .hero.sm #prev {
-      left: 12px;
+      left: 16px;
     }
 
     .hero.sm #next {
-      right: 12px;
+      right: 16px;
     }
 
     .hero.sm .float-chip,
     .hero.sm .scroll-hint {
       display: none;
+    }
+
+    @media (max-width: 820px), (orientation: portrait) {
+      .nav-links {
+        display: none;
+      }
+
+      .hero {
+        --u: clamp(0.32px, calc(100vw / 640), 0.72px);
+        --ox: calc(50vw - 728 * var(--u));
+        --oy: 48px;
+      }
+
+      .hero .copy {
+        left: 16px;
+        right: 16px;
+        width: auto;
+        top: calc(var(--oy) + 505 * var(--u));
+      }
+
+      .hero .float-chip,
+      .hero .scroll-hint {
+        display: none;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .app-card-head {
+        flex-wrap: wrap;
+      }
     }
 
     @media (max-width: 900px) {
@@ -2268,12 +2365,13 @@
 </head>
 
 <body>
+  <a href="#main-content" class="skip-link">Zum Inhalt springen</a>
 
   <!-- FIXED GLOBAL NAV -->
   <header class="nav" id="nav">
     <a href="#top" class="brand" id="brandLink" aria-label="JetCore Startseite">
       <span class="brand-mark" aria-hidden="true">
-        <img src="assets/jetcore-logo.svg" alt="" />
+        <img src="assets/jetcore-logo.svg" alt="" width="512" height="512" />
       </span>
       <span>JetCore</span>
     </a>
@@ -2296,7 +2394,7 @@
        TOP SECTION: FULL-SCREEN APP HERO SLIDER
        ===================================================================== -->
   <section class="hero" id="top" aria-roledescription="carousel" aria-label="JetCore Apps">
-    <h1 class="sr-only">JetCore – Apps ohne Werbung, ohne Konto, ohne Ballast</h1>
+    <h1 class="sr-only">JetCore: Apps ohne Werbung, ohne Konto, ohne Ballast</h1>
 
     <!-- SLIDE 1: WATERWOODS -->
     <div class="slide is-on" data-index="0" data-app="wassertracker" aria-label="Waterwoods">
@@ -2309,17 +2407,17 @@
 
           <div class="duo">
             <div class="duo-shadow"></div>
-            <div class="float-chip c1"><i></i>Sanfte Erinnerungen</div>
-            <div class="float-chip c2"><i></i>Eigener Wald</div>
-            <div class="float-chip c3"><i></i>Eigener 3D-Hain</div>
-            <div class="float-chip c4"><i></i>CSV / JSON</div>
+            <div class="float-chip c1"><i></i>5 Hain-Inseln</div>
+            <div class="float-chip c2"><i></i>82 Arten</div>
+            <div class="float-chip c3"><i></i>Health Connect</div>
+            <div class="float-chip c4"><i></i>Smart-Erinnerungen</div>
 
             <div class="phone primary" data-fly-source="wassertracker">
               <div class="screen">
-                <img class="shot" src="screenshots/wassertracker-1.webp" alt="Waterwoods App Screenshot 1" decoding="async" />
-                <div class="mock-ui" style="background:linear-gradient(180deg,#08140e,#0e2219);">
+                <img class="shot" src="screenshots/wassertracker-1.webp" alt="Waterwoods App Screenshot 1" width="432" height="900" decoding="async" />
+                <div class="mock-ui" aria-hidden="true" style="background:linear-gradient(180deg,#08140e,#0e2219);">
                   <div class="mock-head">
-                    <img class="mock-icon" src="assets/icon-waterwoods.webp" alt="" />
+                    <img class="mock-icon" src="assets/icon-waterwoods.webp" alt="" width="256" height="256" />
                     <div>
                       <div class="mock-title">Waterwoods</div>
                       <div class="mock-sub">3D-Botanik-Trinktracker</div>
@@ -2331,7 +2429,7 @@
 
             <div class="phone secondary">
               <div class="screen">
-                <img class="shot" src="screenshots/wassertracker-2.webp" alt="Waterwoods App Screenshot 2" decoding="async" />
+                <img class="shot" src="screenshots/wassertracker-2.webp" alt="Waterwoods App Screenshot 2" width="501" height="900" decoding="async" />
                 <div class="mock-ui"
                   style="background:linear-gradient(180deg,#091610,#11261c);--mockAccentBg:rgba(110,231,183,.14);--mockAccentBorder:rgba(110,231,183,.32);">
                 </div>
@@ -2342,19 +2440,19 @@
       </div>
 
       <div class="copy">
-        <div class="tag-pill" data-i18n="s4_pill">3D-BOTANIK-TRINKTRACKER</div>
+        <div class="tag-pill" data-i18n="s4_pill">WASSERTRACKER MIT EIGENEM HAIN</div>
         <h2 class="headline">
           <span>WATER</span>
           <span>WOODS</span>
         </h2>
         <p class="body-copy">
-          <span data-i18n="s4_b1">Mit jedem Glas lässt du Pflanzen, Bäume und Lebensbäume wachsen.</span>
-          <span data-i18n="s4_b2">Dein eigener 3D-Wald. Local-First &amp; werbefrei.</span>
+          <span data-i18n="s4_b1">Mit jedem Glas wächst dein eigener Hain über fünf Inseln.</span>
+          <span data-i18n="s4_b2">82 Arten. Health Connect. Ohne Konto &amp; werbefrei.</span>
         </p>
         <div class="actions">
           <a href="#card-wassertracker" class="btn fill" data-scroll-app="wassertracker" data-i18n="hero_more">Mehr
             erfahren</a>
-          <a href="datenschutz.html#wassertracker" class="btn line" data-i18n="app_privacy_link">Datenschutz</a>
+          <a href="https://waterwoods.app" target="_blank" rel="noopener noreferrer" class="btn line">waterwoods.app &#8599;</a>
         </div>
       </div>
     </div>
@@ -2405,8 +2503,8 @@
           <span>VAULT</span>
         </h2>
         <p class="body-copy">
-          <span data-i18n="s1_b1">Clientseitige AES-256-Verschlüsselung für Dateien, Fotos und Sprachnotizen.</span>
-          <span data-i18n="s1_b2">Zero-Gallery Kamera. Deine eigene Cloud.</span>
+          <span data-i18n="s1_b1">Fotos, Verträge &amp; Notizen sicher wegschließen.</span>
+          <span data-i18n="s1_b2">Niemand außer dir kann sie öffnen. AES-256 &amp; eigene Cloud.</span>
         </p>
         <div class="actions">
           <a href="#card-tresorex" class="btn fill" data-scroll-app="tresorex" data-i18n="hero_more">Mehr erfahren</a>
@@ -2426,10 +2524,10 @@
 
           <div class="duo">
             <div class="duo-shadow"></div>
-            <div class="float-chip c1"><i></i>88 % Klarheit</div>
-            <div class="float-chip c2"><i></i>100 % Offline</div>
+            <div class="float-chip c1"><i></i>Klarheits-Score</div>
+            <div class="float-chip c2"><i></i>Lokal &amp; offline</div>
             <div class="float-chip c3"><i></i>18 Planeten</div>
-            <div class="float-chip c4"><i></i>Fokus &amp; Zen</div>
+            <div class="float-chip c4"><i></i>Atem-Resets</div>
 
             <div class="phone primary" data-fly-source="brainclear">
               <div class="screen">
@@ -2461,8 +2559,8 @@
           <span>CLEAR</span>
         </h2>
         <p class="body-copy">
-          <span data-i18n="s2_b1">Achtsame Bildschirmzeit lokal in einen Klarheits-Score übersetzt.</span>
-          <span data-i18n="s2_b2">Geführte Atem-Resets. 18 Planeten-Welten.</span>
+          <span data-i18n="s2_b1">Sieh auf einen Blick, was dir Fokus raubt.</span>
+          <span data-i18n="s2_b2">Mit kurzen Atem-Pausen &amp; 18 Planeten zurück in die Ruhe.</span>
         </p>
         <div class="actions">
           <a href="#card-brainclear" class="btn fill" data-scroll-app="brainclear" data-i18n="hero_more">Mehr
@@ -2518,8 +2616,8 @@
           <span>LYNX</span>
         </h2>
         <p class="body-copy">
-          <span data-i18n="s3_b1">Präzise Analyse von PEM-, DER-, CSR- und PKCS#12-Dateien auf Android.</span>
-          <span data-i18n="s3_b2">Opt-In Live-SNI. Lokaler Tresor.</span>
+          <span data-i18n="s3_b1">Abgelaufene Zertifikate rechtzeitig erkennen &amp; TLS-Ketten prüfen.</span>
+          <span data-i18n="s3_b2">PEM, DER, CSR, PKCS#12 &amp; Live-SNI direkt auf Android.</span>
         </p>
         <div class="actions">
           <a href="#card-certlynx" class="btn fill" data-scroll-app="certlynx" data-i18n="hero_more">Mehr erfahren</a>
@@ -2552,7 +2650,7 @@
     </div>
 
     <!-- SCROLL HINT -->
-    <a href="#tickerSection" class="scroll-hint" aria-label="Nach unten scrollen">
+    <a href="#tickerSection" class="scroll-hint" aria-label="Scroll: Nach unten">
       <span>Scroll</span>
       <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"
         stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -2564,7 +2662,7 @@
   <!-- =====================================================================
        BELOW-THE-FOLD CONTENT — EXACT FORMAT & LOOK OF THE ORIGINAL SITE
        ===================================================================== -->
-  <main class="studio-content">
+  <main class="studio-content" id="main-content">
 
     <!-- Section 2: Studio Values & App Ecosystem Ticker -->
     <section class="ticker-section" id="tickerSection">
@@ -2572,29 +2670,29 @@
       <div class="ticker-marquee">
         <div class="ticker-track">
           <ul class="ticker-list">
-            <li class="ticker-item"><img src="assets/icon-tresorex.webp" alt="" /><span>Tresorex</span></li>
+            <li class="ticker-item"><img src="assets/icon-tresorex.webp" alt="" width="256" height="256" /><span>Tresorex</span></li>
             <li class="ticker-item"><span class="ticker-dot"></span><span data-i18n="tk_adfree">100 % Werbefrei</span>
             </li>
-            <li class="ticker-item"><img src="assets/icon-certlynx.webp" alt="" /><span>CertLynx</span></li>
-            <li class="ticker-item"><span class="ticker-dot"></span><span data-i18n="tk_tracking">Anonymisierte Daten</span>
+            <li class="ticker-item"><img src="assets/icon-certlynx.webp" alt="" width="256" height="256" /><span>CertLynx</span></li>
+            <li class="ticker-item"><span class="ticker-dot"></span><span data-i18n="tk_tracking">Keine Werbe-IDs</span>
             </li>
-            <li class="ticker-item"><img src="assets/icon-brainclear.svg" alt="" /><span>BrainClear</span></li>
+            <li class="ticker-item"><img src="assets/icon-brainclear.svg" alt="" width="76" height="76" /><span>BrainClear</span></li>
             <li class="ticker-item"><span class="ticker-dot"></span><span data-i18n="tk_local">Local-First
                 Architektur</span></li>
-            <li class="ticker-item"><img src="assets/icon-waterwoods.webp" alt="" /><span>Waterwoods</span></li>
+            <li class="ticker-item"><img src="assets/icon-waterwoods.webp" alt="" width="256" height="256" /><span>Waterwoods</span></li>
             <li class="ticker-item"><span class="ticker-dot"></span><span data-i18n="tk_noserver">Kein Account-Zwang</span></li>
           </ul>
           <ul class="ticker-list" aria-hidden="true">
-            <li class="ticker-item"><img src="assets/icon-tresorex.webp" alt="" /><span>Tresorex</span></li>
+            <li class="ticker-item"><img src="assets/icon-tresorex.webp" alt="" width="256" height="256" /><span>Tresorex</span></li>
             <li class="ticker-item"><span class="ticker-dot"></span><span data-i18n="tk_adfree">100 % Werbefrei</span>
             </li>
-            <li class="ticker-item"><img src="assets/icon-certlynx.webp" alt="" /><span>CertLynx</span></li>
-            <li class="ticker-item"><span class="ticker-dot"></span><span data-i18n="tk_tracking">Anonymisierte Daten</span>
+            <li class="ticker-item"><img src="assets/icon-certlynx.webp" alt="" width="256" height="256" /><span>CertLynx</span></li>
+            <li class="ticker-item"><span class="ticker-dot"></span><span data-i18n="tk_tracking">Keine Werbe-IDs</span>
             </li>
-            <li class="ticker-item"><img src="assets/icon-brainclear.svg" alt="" /><span>BrainClear</span></li>
+            <li class="ticker-item"><img src="assets/icon-brainclear.svg" alt="" width="76" height="76" /><span>BrainClear</span></li>
             <li class="ticker-item"><span class="ticker-dot"></span><span data-i18n="tk_local">Local-First
                 Architektur</span></li>
-            <li class="ticker-item"><img src="assets/icon-waterwoods.webp" alt="" /><span>Waterwoods</span></li>
+            <li class="ticker-item"><img src="assets/icon-waterwoods.webp" alt="" width="256" height="256" /><span>Waterwoods</span></li>
             <li class="ticker-item"><span class="ticker-dot"></span><span data-i18n="tk_noserver">Kein Account-Zwang</span></li>
           </ul>
         </div>
@@ -2610,7 +2708,7 @@
             <h2 class="showcase-heading" data-i18n="sc_title">Schluss mit Pop-ups, Kontozwang und Datensammelei.</h2>
             <p class="showcase-copy" data-i18n="sc_copy">
               Die meisten Apps kosten Nerven: Werbung, Registrierung, Abo-Fallen und Tracking. JetCore baut
-              Alltags-Apps, die das Gegenteil tun – lokal auf deinem Gerät, sofort nutzbar und auf das Wesentliche
+              Alltags-Apps, die das Gegenteil tun: lokal auf deinem Gerät, sofort nutzbar und auf das Wesentliche
               reduziert.
             </p>
             <div class="showcase-stats">
@@ -2619,7 +2717,7 @@
                 <div class="stat-lbl" data-i18n="metric_1">Keine Banner, Pop-ups oder Dark Patterns</div>
               </div>
               <div class="stat-box">
-                <div class="stat-val" data-i18n="metric_2_val">Anonymisiert</div>
+                <div class="stat-val" data-i18n="metric_2_val">Pseudonymisiert</div>
                 <div class="stat-lbl" data-i18n="metric_2">Keine Werbe-IDs &amp; kein Ad-Tracking</div>
               </div>
               <div class="stat-box">
@@ -2633,7 +2731,7 @@
             <a href="#card-wassertracker" class="deck-card" data-scroll-app="wassertracker"
               data-app-accent="wassertracker">
               <div class="deck-card-top">
-                <img src="assets/icon-waterwoods.webp" alt="Waterwoods Icon" />
+                <img src="assets/icon-waterwoods.webp" alt="Waterwoods Icon" width="256" height="256" />
                 <div>
                   <div class="deck-card-name">Waterwoods</div>
                   <div class="deck-card-sub" data-i18n="tile_wassertracker">3D-Trinktracker &amp; Hain</div>
@@ -2644,7 +2742,7 @@
 
             <a href="#card-tresorex" class="deck-card" data-scroll-app="tresorex" data-app-accent="tresorex">
               <div class="deck-card-top">
-                <img src="assets/icon-tresorex.webp" alt="Tresorex Icon" />
+                <img src="assets/icon-tresorex.webp" alt="Tresorex Icon" width="256" height="256" />
                 <div>
                   <div class="deck-card-name">Tresorex</div>
                   <div class="deck-card-sub" data-i18n="tile_tresorex">Zero-Knowledge Tresor</div>
@@ -2655,7 +2753,7 @@
 
             <a href="#card-certlynx" class="deck-card" data-scroll-app="certlynx" data-app-accent="certlynx">
               <div class="deck-card-top">
-                <img src="assets/icon-certlynx.webp" alt="CertLynx Icon" />
+                <img src="assets/icon-certlynx.webp" alt="CertLynx Icon" width="256" height="256" />
                 <div>
                   <div class="deck-card-name">CertLynx</div>
                   <div class="deck-card-sub" data-i18n="tile_certlynx">SSL/TLS &amp; X.509 Toolkit</div>
@@ -2666,7 +2764,7 @@
 
             <a href="#card-brainclear" class="deck-card" data-scroll-app="brainclear" data-app-accent="brainclear">
               <div class="deck-card-top">
-                <img src="assets/icon-brainclear.svg" alt="BrainClear Icon" />
+                <img src="assets/icon-brainclear.svg" alt="BrainClear Icon" width="76" height="76" />
                 <div>
                   <div class="deck-card-name">BrainClear</div>
                   <div class="deck-card-sub" data-i18n="tile_brainclear">Fokus &amp; Bildschirmzeit</div>
@@ -2687,7 +2785,7 @@
             <div class="section-eyebrow" data-i18n="apps_eyebrow">Portfolio</div>
             <h2 class="section-title" data-i18n="apps_title">Unsere Apps (Android &amp; iOS geplant)</h2>
             <p class="section-desc" data-i18n="apps_desc">
-              Vier eigenständige Anwendungen mit großem Funktionsumfang – entwickelt für Zuverlässigkeit, Datenschutz
+              Vier eigenständige Anwendungen mit großem Funktionsumfang, entwickelt für Zuverlässigkeit, Datenschutz
               und eine klare, moderne Bedienung.
             </p>
           </div>
@@ -2726,15 +2824,15 @@
                   <div>
                     <div class="app-category">Gesundheit &amp; Gewohnheiten</div>
                     <h3 class="card-title">Waterwoods</h3>
-                    <div class="app-tagline">Spielerischer Trinktracker mit eigenem Wald</div>
+                    <div class="app-tagline">Wassertracker mit eigenem Hain</div>
                   </div>
                 </div>
-                <span class="status-tag">Android bald · iOS geplant</span>
+                <span class="status-tag">Android bald · iOS in Arbeit</span>
               </div>
 
               <p class="card-text">
-                Mehr Energie und ein klarerer Kopf – ohne ständig ans Trinken denken zu müssen. Mit jedem Glas lässt du
-                Pflanzen, Bäume und Lebensbäume in deinem eigenen Wald wachsen.
+                Für alle, die im Fokus-Tunnel ständig vergessen zu trinken: Mit jedem Glas wächst dein eigener Hain über
+                fünf Inseln. Bäume sterben nie, sondern ruhen nur bis zum nächsten Glas.
               </p>
 
               <ul class="feature-bullets">
@@ -2743,29 +2841,29 @@
                       fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
                       <polyline points="20 6 9 17 4 12"></polyline>
                     </svg></span>
-                  <span>Sichtbare Resultate: Tagespflanzen, Wochenbäume &amp; Lebensbäume für deinen eigenen Hain</span>
+                  <span>82 Baum- und Pflanzenarten über 5 Inseln: Tages-Pflanzen, Wochen-Bäume &amp; Lebensbäume</span>
                 </li>
                 <li>
                   <span class="bullet-check" aria-hidden="true"><svg width="10" height="10" viewBox="0 0 24 24"
                       fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
                       <polyline points="20 6 9 17 4 12"></polyline>
                     </svg></span>
-                  <span>Sanfte Erinnerungen zur richtigen Zeit mit Ruhezeiten – damit du endlich dranbleibst</span>
+                  <span>Health Connect (passt dein Ziel bei Sport an), smarte Erinnerungen &amp; Eichhörnchen mit Mystery Seeds</span>
                 </li>
                 <li>
                   <span class="bullet-check" aria-hidden="true"><svg width="10" height="10" viewBox="0 0 24 24"
                       fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
                       <polyline points="20 6 9 17 4 12"></polyline>
                     </svg></span>
-                  <span>Schnelles Eintragen per Homescreen-Widget – lokal, werbefrei &amp; mit CSV-/JSON-Export</span>
+                  <span>Mit einem Tipp loggen per Gefäßauswahl &amp; Homescreen-Widgets, lokal und ohne Konto</span>
                 </li>
               </ul>
 
               <div class="tag-list">
                 <span class="tag tag-signature">Local-First</span>
-                <span class="tag">Werbefrei</span>
-                <span class="tag">Eigener Wald</span>
-                <span class="tag">Widgets</span>
+                <span class="tag">5 Inseln</span>
+                <span class="tag">82 Arten</span>
+                <span class="tag">Health Connect</span>
               </div>
             </div>
 
@@ -2799,8 +2897,8 @@
               </div>
 
               <p class="card-text">
-                Clientseitige Ende-zu-Ende-Verschlüsselung für Dateien, Fotos, Sprachnotizen und sensible Einträge –
-                lokal auf deinem Gerät oder synchronisiert über deine eigene Cloud.
+                Fotos, Verträge &amp; Sprachnotizen sicher wegschließen: niemand außer dir kann sie öffnen. Clientseitig
+                verschlüsselt auf deinem Gerät oder optional in deiner eigenen Cloud.
               </p>
 
               <ul class="feature-bullets">
@@ -2866,8 +2964,8 @@
               </div>
 
               <p class="card-text">
-                Präzise Analyse von PEM-, DER-, Base64-, CSR- und PKCS#12-Dateien direkt auf dem Smartphone – inklusive
-                lokalem Zertifikats-Tresor, Ablaufwarnungen und Opt-In Live-TLS-Prüfung.
+                Abgelaufene Zertifikate rechtzeitig erkennen &amp; TLS-Ketten direkt vom Handy prüfen: präzise Analyse
+                von PEM-, DER-, Base64-, CSR- und PKCS#12-Dateien inkl. lokalem Tresor.
               </p>
 
               <ul class="feature-bullets">
@@ -2933,8 +3031,8 @@
               </div>
 
               <p class="card-text">
-                Übersetzt deine tägliche Bildschirmzeit lokal in einen verständlichen Klarheits-Score – kombiniert mit
-                Fokus-Sessions, Atemübungen und 18 liebevoll gestalteten Planeten-Welten.
+                Sieh auf einen Blick, was dir Fokus raubt, und hol ihn dir mit kurzen Atem-Pausen zurück: lokale
+                Bildschirmzeit-Auswertung kombiniert mit 18 animierten Planeten-Welten.
               </p>
 
               <ul class="feature-bullets">
@@ -2943,7 +3041,7 @@
                       fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
                       <polyline points="20 6 9 17 4 12"></polyline>
                     </svg></span>
-                  <span>Lokale Bildschirmzeit-Auswertung direkt auf dem Gerät – ganz ohne Internetzugriff</span>
+                  <span>Lokale Bildschirmzeit-Auswertung direkt auf dem Gerät, ganz ohne Internetzugriff</span>
                 </li>
                 <li>
                   <span class="bullet-check" aria-hidden="true"><svg width="10" height="10" viewBox="0 0 24 24"
@@ -2991,7 +3089,7 @@
             <div class="section-eyebrow" data-i18n="principles_eyebrow">Werte &amp; Anspruch</div>
             <h2 class="section-title" data-i18n="principles_title">Wie wir Software entwickeln</h2>
             <p class="section-desc" data-i18n="principles_desc">
-              Gute Software verzichtet nicht auf Funktionen – sondern auf Werbung, Tracking und unnötige Abhängigkeiten
+              Gute Software verzichtet nicht auf Funktionen, sondern auf Werbung, Tracking und unnötige Abhängigkeiten
               von fremden Servern.
             </p>
           </div>
@@ -3030,7 +3128,7 @@
             <div class="principle-num">04</div>
             <h3 class="principle-title" data-i18n="p4_title">Moderne Qualität für den Alltag</h3>
             <p class="principle-text" data-i18n="p4_text">
-              Flüssige Bedienung, durchdachter Dark Mode, sparsamer Akkuverbrauch und zuverlässige Offline-Nutzung –
+              Flüssige Bedienung, durchdachter Dark Mode, sparsamer Akkuverbrauch und zuverlässige Offline-Nutzung,
               entwickelt für moderne Android-Geräte mit geplanten iOS-Versionen, vollständig auf Deutsch und Englisch
               verfügbar.
             </p>
@@ -3092,7 +3190,7 @@
     <div class="container footer-inner">
       <div class="footer-brand">
         <span class="logo-mark" aria-hidden="true">
-          <img src="assets/jetcore-logo.svg" alt="" />
+          <img src="assets/jetcore-logo.svg" alt="" width="512" height="512" />
         </span>
         <span><strong class="footer-brand-name">JetCore</strong> &middot; &copy; 2026 jetcore.de</span>
       </div>
@@ -3130,30 +3228,30 @@
         de: {
           nav_home: 'Home', nav_showcase: 'Showcase', nav_apps: 'Apps', nav_principles: 'Prinzipien', nav_contact: 'Kontakt',
           hero_more: 'Mehr erfahren', app_privacy_link: 'Datenschutz',
-          s1_pill: 'ZERO-KNOWLEDGE TRESOR', s1_b1: 'Clientseitige AES-256-Verschlüsselung für Dateien, Fotos und Sprachnotizen.', s1_b2: 'Zero-Gallery Kamera. Deine eigene Cloud.',
-          s2_pill: '100 % OFFLINE WELLBEING', s2_b1: 'Achtsame Bildschirmzeit lokal in einen Klarheits-Score übersetzt.', s2_b2: 'Geführte Atem-Resets. 18 Planeten-Welten.',
-          s3_pill: 'SSL/TLS & X.509 TOOLKIT', s3_b1: 'Präzise Analyse von PEM-, DER-, CSR- und PKCS#12-Dateien auf Android.', s3_b2: 'Opt-In Live-SNI. Lokaler Tresor.',
-          s4_pill: '3D-BOTANIK-TRINKTRACKER', s4_b1: 'Mit jedem Glas lässt du Pflanzen, Bäume und Lebensbäume wachsen.', s4_b2: 'Dein eigener 3D-Wald. Local-First & werbefrei.',
+          s1_pill: 'ZERO-KNOWLEDGE TRESOR', s1_b1: 'Fotos, Verträge & Notizen sicher wegschließen.', s1_b2: 'Niemand außer dir kann sie öffnen. AES-256 & eigene Cloud.',
+          s2_pill: '100 % OFFLINE WELLBEING', s2_b1: 'Sieh auf einen Blick, was dir Fokus raubt.', s2_b2: 'Mit kurzen Atem-Pausen & 18 Planeten zurück in die Ruhe.',
+          s3_pill: 'SSL/TLS & X.509 TOOLKIT', s3_b1: 'Abgelaufene Zertifikate rechtzeitig erkennen & TLS-Ketten prüfen.', s3_b2: 'PEM, DER, CSR, PKCS#12 & Live-SNI direkt auf Android.',
+          s4_pill: 'WASSERTRACKER MIT EIGENEM HAIN', s4_b1: 'Mit jedem Glas wächst dein eigener Hain über fünf Inseln.', s4_b2: '82 Arten. Health Connect. Ohne Konto & werbefrei.',
           ticker_caption: 'Apps ohne Werbung, ohne Konto, ohne Ballast.',
-          tk_adfree: '100 % Werbefrei', tk_tracking: 'Anonymisierte Daten', tk_local: 'Local-First Architektur', tk_noserver: 'Kein Account-Zwang',
+          tk_adfree: '100 % Werbefrei', tk_tracking: 'Keine Werbe-IDs', tk_local: 'Local-First Architektur', tk_noserver: 'Kein Account-Zwang',
           sc_eyebrow: 'Studio-Fokus', sc_title: 'Schluss mit Pop-ups, Kontozwang und Datensammelei.',
-          sc_copy: 'Die meisten Apps kosten Nerven: Werbung, Registrierung, Abo-Fallen und Tracking. JetCore baut Alltags-Apps, die das Gegenteil tun – lokal auf deinem Gerät, sofort nutzbar und auf das Wesentliche reduziert.',
+          sc_copy: 'Die meisten Apps kosten Nerven: Werbung, Registrierung, Abo-Fallen und Tracking. JetCore baut Alltags-Apps, die das Gegenteil tun: lokal auf deinem Gerät, sofort nutzbar und auf das Wesentliche reduziert.',
           metric_1_val: '100 % Werbefrei', metric_1: 'Keine Banner, Pop-ups oder Dark Patterns',
-          metric_2_val: 'Anonymisiert', metric_2: 'Keine Werbe-IDs & kein Ad-Tracking',
+          metric_2_val: 'Pseudonymisiert', metric_2: 'Keine Werbe-IDs & kein Ad-Tracking',
           metric_3_val: 'Local-First', metric_3: 'Lokale App-Daten & kein Account-Zwang',
           tile_tresorex: 'Zero-Knowledge Tresor', tile_certlynx: 'SSL/TLS & X.509 Toolkit', tile_brainclear: 'Fokus & Bildschirmzeit', tile_wassertracker: '3D-Trinktracker & Hain',
           tag_offline: 'Local-First', tag_3d: 'Eigener Wald',
           apps_eyebrow: 'Portfolio', apps_title: 'Unsere Apps (Android & iOS geplant)',
-          apps_desc: 'Vier eigenständige Anwendungen mit großem Funktionsumfang – entwickelt für Zuverlässigkeit, Datenschutz und eine klare, moderne Bedienung.',
+          apps_desc: 'Vier eigenständige Anwendungen mit großem Funktionsumfang, entwickelt für Zuverlässigkeit, Datenschutz und eine klare, moderne Bedienung.',
           filter_all: 'Alle', filter_security: 'Sicherheit', filter_dev: 'IT & Profis', filter_wellbeing: 'Fokus & Gesundheit',
           principles_eyebrow: 'Werte & Anspruch', principles_title: 'Wie wir Software entwickeln',
           principles_desc: 'Gute Software verzichtet auf Werbung, Profilbildung und unnötige Datensammlung.',
           p1_title: '100 % Werbefrei & transparent', p1_text: 'Keine Werbebanner, keine Vollbild-Unterbrechungen und keine künstlichen Hürden. Jede App bietet eine vollwertige kostenlose Basisversion sowie ein klar kommuniziertes, optionales Pro-Upgrade.',
           p2_title: 'Datenschutz als Grundprinzip', p2_text: 'Keine Werbenetzwerke und keine Profilbildung. Sofern Backends oder Dienste (etwa für Abonnements) genutzt werden, werden alle Daten konsequent datensparsam und pseudonymisiert verarbeitet.',
           p3_title: 'Local-First Architektur', p3_text: 'Wir verlangen kein Benutzerkonto und speichern persönliche App-Inhalte grundsätzlich lokal auf deinem Gerät. Etwaige Backend-Verbindungen dienen nur technischen Funktionen und arbeiten datensparsam sowie pseudonymisiert.',
-          p4_title: 'Moderne Qualität für den Alltag', p4_text: 'Flüssige Bedienung, durchdachter Dark Mode, sparsamer Akkuverbrauch und zuverlässige Offline-Nutzung – entwickelt für moderne Android-Geräte mit geplanten iOS-Versionen, vollständig auf Deutsch und Englisch verfügbar.',
+          p4_title: 'Moderne Qualität für den Alltag', p4_text: 'Flüssige Bedienung, durchdachter Dark Mode, sparsamer Akkuverbrauch und zuverlässige Offline-Nutzung, entwickelt für moderne Android-Geräte mit geplanten iOS-Versionen, vollständig auf Deutsch und Englisch verfügbar.',
           arch_device: 'Dein Android-Gerät', arch_device_sub: 'Lokale Daten & Schlüssel',
-          arch_zero_mid: 'Anonymisierte Backends', arch_zero_sub: 'Kein Account · Kein Ad-Tracking',
+          arch_zero_mid: 'Pseudonymisierte Backends', arch_zero_sub: 'Kein Account · Kein Ad-Tracking',
           arch_target: 'Dein Ziel (optional)', arch_target_sub: 'Eigene Cloud / Wunsch-Host',
           contact_eyebrow: 'Kontakt', contact_title: 'Anfragen & App-Support',
           contact_desc: 'Fragen zu Tresorex, CertLynx, BrainClear oder Waterwoods, technisches Feedback oder geschäftliche Anfragen? Wir sind direkt per E-Mail erreichbar.',
@@ -3165,16 +3263,16 @@
         en: {
           nav_home: 'Home', nav_showcase: 'Showcase', nav_apps: 'Apps', nav_principles: 'Principles', nav_contact: 'Contact',
           hero_more: 'Learn More', app_privacy_link: 'Privacy',
-          s1_pill: 'ZERO-KNOWLEDGE VAULT', s1_b1: 'Client-side AES-256 encryption for files, photos and voice notes.', s1_b2: 'Zero-Gallery camera. Your own cloud.',
-          s2_pill: '100% OFFLINE WELLBEING', s2_b1: 'Mindful screen time turned locally into a calm Clarity Score.', s2_b2: 'Guided breathing resets. 18 planet worlds.',
-          s3_pill: 'SSL/TLS & X.509 TOOLKIT', s3_b1: 'Inspect PEM, DER, CSR and PKCS#12 certificates right on Android.', s3_b2: 'Opt-in live SNI. Local certificate vault.',
-          s4_pill: '3D BOTANICAL HYDRATION', s4_b1: 'With every glass, you grow plants, trees, and lifelong trees.', s4_b2: 'Your own 3D forest. Local-first & ad-free.',
+          s1_pill: 'ZERO-KNOWLEDGE VAULT', s1_b1: 'Lock away photos, contracts & voice notes.', s1_b2: 'Nobody else can open them. AES-256 & your own cloud.',
+          s2_pill: '100% OFFLINE WELLBEING', s2_b1: 'See at a glance what drains your focus.', s2_b2: 'Find calm with short breathing resets & 18 planets.',
+          s3_pill: 'SSL/TLS & X.509 TOOLKIT', s3_b1: 'Catch expiring certificates & inspect TLS chains early.', s3_b2: 'PEM, DER, CSR, PKCS#12 & live SNI right on Android.',
+          s4_pill: 'HYDRATION WITH YOUR OWN GROVE', s4_b1: 'With every glass, your own grove grows across five islands.', s4_b2: '82 species. Health Connect. No account & ad-free.',
           ticker_caption: 'Apps without ads, without accounts, without bloat.',
-          tk_adfree: '100% Ad-Free', tk_tracking: 'Anonymized Data', tk_local: 'Local-First Architecture', tk_noserver: 'No Account Required',
+          tk_adfree: '100% Ad-Free', tk_tracking: 'No Ad IDs', tk_local: 'Local-First Architecture', tk_noserver: 'No Account Required',
           sc_eyebrow: 'Studio Focus', sc_title: 'No more pop-ups, forced accounts, or data harvesting.',
-          sc_copy: 'Most apps get on your nerves: ads, forced sign-ups, subscription traps, and tracking. JetCore builds everyday apps that do the opposite — local on your device, ready to use, and focused on what matters.',
+          sc_copy: 'Most apps get on your nerves: ads, forced sign-ups, subscription traps, and tracking. JetCore builds everyday apps that do the opposite: local on your device, ready to use, and focused on what matters.',
           metric_1_val: '100% Ad-Free', metric_1: 'No banners, pop-ups or dark patterns',
-          metric_2_val: 'Anonymized', metric_2: 'No ad IDs & no ad tracking',
+          metric_2_val: 'Pseudonymized', metric_2: 'No ad IDs & no ad tracking',
           metric_3_val: 'Local-First', metric_3: 'Local app data & no account required',
           tile_tresorex: 'Zero-Knowledge Vault', tile_certlynx: 'SSL/TLS & X.509 Toolkit', tile_brainclear: 'Focus & Screen Time', tile_wassertracker: '3D Hydration & Grove',
           tag_offline: 'Local-First', tag_3d: 'Your Own Forest',
@@ -3186,9 +3284,9 @@
           p1_title: '100% Ad-Free & Transparent', p1_text: 'No ad banners, no full-screen interruptions, and no artificial hurdles. Every app offers a capable free base version alongside a clearly communicated, optional Pro upgrade.',
           p2_title: 'Privacy as a Core Principle', p2_text: 'No advertising networks and no profiling. Where backends or services (such as for subscriptions) are used, all data is processed in a data-minimal, pseudonymous manner.',
           p3_title: 'Local-First Architecture', p3_text: 'We never require a user account and store personal app content locally on your device. Any backend connections serve technical functionality only and operate in a data-minimal, pseudonymous manner.',
-          p4_title: 'Modern Everyday Quality', p4_text: 'Fluid interaction, thoughtful Dark Mode, battery-conscious performance, and reliable offline usage — built for modern Android devices with iOS versions planned, in both German and English.',
+          p4_title: 'Modern Everyday Quality', p4_text: 'Fluid interaction, thoughtful Dark Mode, battery-conscious performance, and reliable offline usage, built for modern Android devices with iOS versions planned, in both German and English.',
           arch_device: 'Your Android Device', arch_device_sub: 'Local Data & Keys',
-          arch_zero_mid: 'Anonymized Backends', arch_zero_sub: 'No Account · No Ad Tracking',
+          arch_zero_mid: 'Pseudonymized Backends', arch_zero_sub: 'No Account · No Ad Tracking',
           arch_target: 'Your Target (Optional)', arch_target_sub: 'Own Cloud / Chosen Host',
           contact_eyebrow: 'Contact', contact_title: 'Inquiries & App Support',
           contact_desc: 'Questions about Tresorex, CertLynx, BrainClear, or Waterwoods, technical feedback, or business inquiries? Reach us directly by email.',
