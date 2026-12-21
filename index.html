@@ -2717,8 +2717,8 @@
                 <div class="stat-lbl" data-i18n="metric_1">Keine Banner, Pop-ups oder Dark Patterns</div>
               </div>
               <div class="stat-box">
-                <div class="stat-val" data-i18n="metric_2_val">Pseudonymisiert</div>
-                <div class="stat-lbl" data-i18n="metric_2">Keine Werbe-IDs &amp; kein Ad-Tracking</div>
+                <div class="stat-val" data-i18n="metric_2_val">Ohne Profil</div>
+                <div class="stat-lbl" data-i18n="metric_2">Pseudonymisiert &amp; ohne Werbe-IDs</div>
               </div>
               <div class="stat-box">
                 <div class="stat-val" data-i18n="metric_3_val">Local-First</div>
@@ -3237,7 +3237,7 @@
           sc_eyebrow: 'Studio-Fokus', sc_title: 'Schluss mit Pop-ups, Kontozwang und Datensammelei.',
           sc_copy: 'Die meisten Apps kosten Nerven: Werbung, Registrierung, Abo-Fallen und Tracking. JetCore baut Alltags-Apps, die das Gegenteil tun: lokal auf deinem Gerät, sofort nutzbar und auf das Wesentliche reduziert.',
           metric_1_val: '100 % Werbefrei', metric_1: 'Keine Banner, Pop-ups oder Dark Patterns',
-          metric_2_val: 'Pseudonymisiert', metric_2: 'Keine Werbe-IDs & kein Ad-Tracking',
+          metric_2_val: 'Ohne Profil', metric_2: 'Pseudonymisiert & ohne Werbe-IDs',
           metric_3_val: 'Local-First', metric_3: 'Lokale App-Daten & kein Account-Zwang',
           tile_tresorex: 'Zero-Knowledge Tresor', tile_certlynx: 'SSL/TLS & X.509 Toolkit', tile_brainclear: 'Fokus & Bildschirmzeit', tile_wassertracker: '3D-Trinktracker & Hain',
           tag_offline: 'Local-First', tag_3d: 'Eigener Wald',
@@ -3272,7 +3272,7 @@
           sc_eyebrow: 'Studio Focus', sc_title: 'No more pop-ups, forced accounts, or data harvesting.',
           sc_copy: 'Most apps get on your nerves: ads, forced sign-ups, subscription traps, and tracking. JetCore builds everyday apps that do the opposite: local on your device, ready to use, and focused on what matters.',
           metric_1_val: '100% Ad-Free', metric_1: 'No banners, pop-ups or dark patterns',
-          metric_2_val: 'Pseudonymized', metric_2: 'No ad IDs & no ad tracking',
+          metric_2_val: 'No Profiling', metric_2: 'Pseudonymized & no ad IDs',
           metric_3_val: 'Local-First', metric_3: 'Local app data & no account required',
           tile_tresorex: 'Zero-Knowledge Vault', tile_certlynx: 'SSL/TLS & X.509 Toolkit', tile_brainclear: 'Focus & Screen Time', tile_wassertracker: '3D Hydration & Grove',
           tag_offline: 'Local-First', tag_3d: 'Your Own Forest',
@@ -3606,7 +3606,7 @@
         if (reducedMotion || document.hidden) return;
         autoplayId = setInterval(() => {
           if (window.scrollY < window.innerHeight * 0.5) go(cur + 1, 1);
-        }, 4500);
+        }, 7500);
       }
       document.addEventListener('visibilitychange', () => document.hidden ? stopAutoplay() : restartAutoplay());
 
