@@ -6,7 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <meta name="description"
     content="JetCore: Apps ohne Werbung, ohne Konto, ohne Ballast. Durchdachte Android- &amp; geplante iOS-Apps für Sicherheit, IT, Fokus und Gesundheit, lokal und datensparsam." />
-  <meta name="theme-color" content="#050a08" />
+  <meta name="theme-color" content="#060b07" />
   <title>JetCore | Apps ohne Werbung, ohne Konto, ohne Ballast</title>
 
   <link rel="canonical" href="https://jetcore.de/" />
@@ -53,6 +53,9 @@
     href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='112' fill='%2312151b'/%3E%3Cg fill='%23FFFFFF'%3E%3Cpath d='M 256 68 L 308 194 L 284.6 217.5 A 48 48 0 0 0 227.4 217.5 L 204 194 Z'/%3E%3Cpath d='M 217.5 227.4 L 192 202 L 116 286 L 116 356 L 192 310 L 217.5 284.6 A 48 48 0 0 1 217.5 227.4 Z'/%3E%3Cpath d='M 294.5 227.4 L 320 202 L 396 286 L 396 356 L 320 310 L 294.5 284.6 A 48 48 0 0 0 294.5 227.4 Z'/%3E%3Cpath d='M 227.4 294.5 L 204 318 L 256 396 L 308 318 L 284.6 294.5 A 48 48 0 0 1 227.4 294.5 Z'/%3E%3C/g%3E%3Ccircle cx='256' cy='256' r='25' fill='%2322C55E'/%3E%3C/svg%3E" />
 
   <!-- 100% locally self-hosted fonts (zero third-party requests / DSGVO-compliant) -->
+  <link rel="preload" href="assets/fonts/archivo-0.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="assets/fonts/inter-1.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="screenshots/wassertracker-1.webp" as="image" fetchpriority="high" />
   <link rel="stylesheet" href="assets/fonts/fonts.css" />
 
   <style>
@@ -2030,14 +2033,18 @@
 
     .hero.sm .actions {
       margin-top: 16px;
-      gap: 12px;
+      gap: 10px;
+      flex-wrap: wrap;
     }
 
     .hero.sm .btn {
       height: 44px;
+      min-height: 44px;
       width: auto;
-      padding: 0 24px;
-      font-size: 14.5px;
+      padding: 0 18px;
+      font-size: clamp(13px, 3.6vw, 14.5px);
+      white-space: nowrap;
+      flex-shrink: 0;
     }
 
     .hero.sm .btn.line {
@@ -2402,6 +2409,7 @@
        ===================================================================== -->
   <section class="hero" id="top" aria-roledescription="carousel" aria-label="JetCore Apps">
     <h1 class="sr-only">JetCore: Apps ohne Werbung, ohne Konto, ohne Ballast</h1>
+    <div class="sr-only" id="slide-status" aria-live="polite" aria-atomic="true"></div>
 
     <!-- SLIDE 1: WATERWOODS -->
     <div class="slide is-on" data-index="0" data-app="wassertracker" aria-label="Waterwoods">
@@ -2421,7 +2429,7 @@
 
             <div class="phone primary" data-fly-source="wassertracker">
               <div class="screen">
-                <img class="shot" src="screenshots/wassertracker-1.webp" alt="Waterwoods App Screenshot 1" width="432" height="900" decoding="async" />
+                <img class="shot" src="screenshots/wassertracker-1.webp" alt="Waterwoods App Screenshot 1" width="432" height="900" fetchpriority="high" decoding="async" />
                 <div class="mock-ui" aria-hidden="true" style="background:linear-gradient(180deg,#08140e,#0e2219);">
                   <div class="mock-head">
                     <img class="mock-icon" src="assets/icon-waterwoods.webp" alt="" width="256" height="256" />
@@ -3387,16 +3395,20 @@
       }
 
       const SLIDE_ACCENTS = [
+        { accent: '#6ee7b7', ink: '#051810', soft: 'rgba(110, 231, 183, .13)', border: 'rgba(110, 231, 183, .30)' },
         { accent: '#4ade80', ink: '#05140b', soft: 'rgba(74, 222, 128, .13)', border: 'rgba(74, 222, 128, .30)' },
         { accent: '#2dd4bf', ink: '#041614', soft: 'rgba(45, 212, 191, .13)', border: 'rgba(45, 212, 191, .32)' },
-        { accent: '#22d3ee', ink: '#04131a', soft: 'rgba(34, 211, 238, .13)', border: 'rgba(34, 211, 238, .32)' },
-        { accent: '#6ee7b7', ink: '#051810', soft: 'rgba(110, 231, 183, .13)', border: 'rgba(110, 231, 183, .30)' }
+        { accent: '#22d3ee', ink: '#04131a', soft: 'rgba(34, 211, 238, .13)', border: 'rgba(34, 211, 238, .32)' }
       ];
+      const themeMeta = document.querySelector('meta[name="theme-color"]');
+      const slideStatus = document.getElementById('slide-status');
+      let hasInitializedChrome = false;
 
       function applyChrome(idx) {
         const s = slides[idx];
         const cs = getComputedStyle(s);
         const a = SLIDE_ACCENTS[idx] || SLIDE_ACCENTS[0];
+        const stage = cs.getPropertyValue('--stage').trim();
         document.documentElement.style.setProperty('--navInk', cs.getPropertyValue('--navInk').trim());
         document.documentElement.style.setProperty('--navPillBg', cs.getPropertyValue('--fill').trim());
         document.documentElement.style.setProperty('--navPillInk', cs.getPropertyValue('--fillInk').trim());
@@ -3404,7 +3416,13 @@
         document.documentElement.style.setProperty('--accent-ink', a.ink);
         document.documentElement.style.setProperty('--accent-soft', a.soft);
         document.documentElement.style.setProperty('--accent-border', a.border);
+        if (themeMeta && stage) themeMeta.setAttribute('content', stage);
         dashes.forEach((d, i) => d.setAttribute('aria-selected', i === idx ? 'true' : 'false'));
+        if (hasInitializedChrome && slideStatus) {
+          const label = s.getAttribute('aria-label') || '';
+          slideStatus.textContent = label ? `${label} (${idx + 1} / ${N})` : '';
+        }
+        hasInitializedChrome = true;
       }
 
       function updateNavOnScroll() {
@@ -3594,15 +3612,22 @@
       }
 
       /* Autoplay */
+      let autoplayPaused = false;
       function stopAutoplay() { if (autoplayId) { clearInterval(autoplayId); autoplayId = null; } }
       function restartAutoplay() {
         stopAutoplay();
-        if (reducedMotion || document.hidden) return;
+        if (reducedMotion || document.hidden || autoplayPaused) return;
         autoplayId = setInterval(() => {
           if (window.scrollY < window.innerHeight * 0.5) go(cur + 1, 1);
         }, 7500);
       }
       document.addEventListener('visibilitychange', () => document.hidden ? stopAutoplay() : restartAutoplay());
+      hero.addEventListener('mouseenter', () => { autoplayPaused = true; stopAutoplay(); });
+      hero.addEventListener('mouseleave', () => { autoplayPaused = false; restartAutoplay(); });
+      hero.addEventListener('focusin', () => { autoplayPaused = true; stopAutoplay(); });
+      hero.addEventListener('focusout', (e) => {
+        if (!hero.contains(e.relatedTarget)) { autoplayPaused = false; restartAutoplay(); }
+      });
 
       /* Inputs */
       prevBtn.addEventListener('click', () => { go(cur - 1, -1); restartAutoplay(); });
