@@ -1994,10 +1994,17 @@
     }
 
     .hero.sm .tag-pill {
-      height: 34px;
-      font-size: 12.5px;
-      padding: 0 15px 0 16px;
+      height: auto;
+      min-height: 32px;
+      max-width: 100%;
+      font-size: clamp(9.5px, 2.75vw, 12.5px);
+      letter-spacing: clamp(0.05em, 0.22vw, 0.13em);
+      line-height: 1.25;
+      padding: 6px 14px;
       border-width: 1.4px;
+      text-align: center;
+      white-space: normal;
+      box-sizing: border-box;
     }
 
     .hero.sm .headline {
@@ -3308,6 +3315,7 @@
             window.localStorage.setItem(LANG_STORAGE_KEY, currentLang);
           } catch (_) {}
         }
+        if (typeof fit === 'function') fit(true);
       }
 
       langBtns.forEach((b) => b.addEventListener('click', () => applyLang(b.dataset.lang, true)));
@@ -3327,10 +3335,16 @@
       });
 
       /* 1440 x 900 design frame */
-      function fit() {
+      let lastFitW = 0;
+      let lastFitH = 0;
+      function fit(force = false) {
         const W = window.innerWidth;
-        const H = window.innerHeight;
-        const small = W <= 820 || H > W;
+        const heroH = hero.clientHeight || window.innerHeight;
+        const H = heroH;
+        const small = W <= 820 || window.innerHeight > W;
+        if (!force && small && lastFitW === W && lastFitH === heroH) return;
+        lastFitW = W;
+        lastFitH = heroH;
 
         let u, ox, oy, nu;
         if (!small) {
@@ -3349,10 +3363,14 @@
             if (c) tallestCopy = Math.max(tallestCopy, c.offsetHeight);
           }
           const navH = 64;
-          const dashH = 64;
+          const dashH = 72;
           u = Math.max(0.32, Math.min(W / 600, (H - navH - dashH - tallestCopy - 8) / 425));
           ox = W / 2 - 728 * u;
-          oy = navH + Math.max(0, (H - navH - dashH - (425 * u + tallestCopy)) / 2) - 80 * u;
+          const maxOy = H - dashH - tallestCopy - 505 * u;
+          oy = Math.min(
+            maxOy,
+            navH + Math.max(0, (H - navH - dashH - (425 * u + tallestCopy)) / 2) - 80 * u
+          );
           nu = Math.max(0.62, Math.min(W / 760, 1));
         }
 
@@ -3721,8 +3739,8 @@
       updateNavOnScroll();
       restartAutoplay();
 
-      window.addEventListener('resize', fit);
-      if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
+      window.addEventListener('resize', () => fit(false));
+      if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => fit(true));
     })();
   </script>
 </body>
