@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Allgemeine Geschäftsbedingungen (AGB) für Waterwoods – JetCore (Inh. Jan Trauernicht-Isibor)." />
+  <meta name="theme-color" content="#060a0e" />
+  <title>AGB – Waterwoods | JetCore</title>
+
+  <link rel="canonical" href="https://jetcore.de/agb.html" />
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="JetCore" />
+  <meta property="og:locale" content="de_DE" />
+  <meta property="og:url" content="https://jetcore.de/agb.html" />
+  <meta property="og:title" content="AGB – Waterwoods | JetCore" />
+  <meta property="og:description" content="Allgemeine Geschäftsbedingungen (AGB) für Waterwoods – JetCore." />
+  <meta property="og:image" content="https://jetcore.de/assets/og-image.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='112' fill='%2312151b'/%3E%3Cg fill='%23FFFFFF'%3E%3Cpath d='M 256 68 L 308 194 L 284.6 217.5 A 48 48 0 0 0 227.4 217.5 L 204 194 Z'/%3E%3Cpath d='M 217.5 227.4 L 192 202 L 116 286 L 116 356 L 192 310 L 217.5 284.6 A 48 48 0 0 1 217.5 227.4 Z'/%3E%3Cpath d='M 294.5 227.4 L 320 202 L 396 286 L 396 356 L 320 310 L 294.5 284.6 A 48 48 0 0 0 294.5 227.4 Z'/%3E%3Cpath d='M 227.4 294.5 L 204 318 L 256 396 L 308 318 L 284.6 294.5 A 48 48 0 0 1 227.4 294.5 Z'/%3E%3C/g%3E%3Ccircle cx='256' cy='256' r='25' fill='%2322C55E'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="assets/fonts/fonts.css" />
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      color: #eef4fa;
+      background: #060a0e;
+      line-height: 1.62;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    .site-header {
+      position: sticky;
+      top: 18px;
+      z-index: 20;
+      max-width: 1120px;
+      width: calc(100% - 36px);
+      margin: 18px auto 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .pill {
+      height: 54px;
+      border-radius: 14px;
+      background: rgba(13, 19, 27, .86);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, .10);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, .32);
+      display: flex;
+      align-items: center;
+      padding: 0 20px;
+      gap: 28px;
+    }
+
+    .logo {
+      font-family: 'Archivo', system-ui, sans-serif;
+      font-size: 20px;
+      font-weight: 800;
+      font-stretch: 110%;
+      line-height: 1;
+      letter-spacing: -0.02em;
+      color: #ffffff;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      transition: opacity 0.2s ease;
+    }
+
+    .logo:hover { opacity: 0.82; }
+
+    .logo-mark {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: #10151d;
+      border: 1px solid rgba(74, 222, 128, .30);
+      box-shadow: 0 0 14px rgba(74, 222, 128, .12);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .logo-mark img { width: 26px; height: 26px; display: block; }
+
+    .nav-links {
+      display: flex;
+      gap: 20px;
+      font-size: 15px;
+      font-weight: 500;
+      color: rgba(226, 236, 248, .72);
+    }
+
+    .nav-links a:hover { color: #ffffff; }
+
+    .lang-switch {
+      height: 36px;
+      padding: 3px;
+      border-radius: 999px;
+      background: rgba(13, 19, 27, .86);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, .12);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, .32);
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+      font-family: 'Inter', system-ui, sans-serif;
+      font-size: 12.5px;
+      font-weight: 600;
+      letter-spacing: .04em;
+    }
+
+    .lang-btn {
+      height: 100%;
+      padding: 0 11px;
+      border: 0;
+      background: transparent;
+      border-radius: 999px;
+      color: rgba(226, 236, 248, .72);
+      font: inherit;
+      cursor: pointer;
+      transition: background-color .25s ease, color .25s ease;
+    }
+
+    .lang-btn:hover { color: #ffffff; }
+
+    .lang-btn.active {
+      background: #4ade80;
+      color: #05140b;
+    }
+
+    .lang-notice {
+      display: none;
+      margin-bottom: 18px;
+      padding: 12px 15px;
+      border-radius: 12px;
+      background: rgba(74, 222, 128, .08);
+      border: 1px solid rgba(74, 222, 128, .24);
+      color: rgba(226, 236, 248, .82);
+      font-size: 14px;
+    }
+
+    html[lang="en"] .lang-notice { display: block; }
+
+    .main-wrap {
+      flex: 1;
+      width: 100%;
+      max-width: 780px;
+      margin: 48px auto 72px;
+      padding: 0 20px;
+    }
+
+    .page-title {
+      font-family: 'Archivo', system-ui, sans-serif;
+      font-size: 42px;
+      font-weight: 800;
+      font-stretch: 108%;
+      letter-spacing: -0.02em;
+      margin-bottom: 8px;
+      color: #ffffff;
+    }
+
+    .page-subtitle {
+      font-size: 15px;
+      color: rgba(226, 236, 248, .62);
+      margin-bottom: 24px;
+    }
+
+    .legal-card {
+      background: #0d131b;
+      border: 1px solid rgba(255, 255, 255, .09);
+      border-radius: 24px;
+      padding: 34px 32px;
+      box-shadow: 0 18px 44px rgba(0, 0, 0, .35);
+    }
+
+    .legal-card h2 {
+      font-family: 'Archivo', system-ui, sans-serif;
+      font-size: 18px;
+      font-weight: 700;
+      margin: 26px 0 8px;
+      color: #ffffff;
+    }
+
+    .legal-card h2:first-of-type { margin-top: 0; }
+
+    .legal-card p {
+      color: rgba(226, 236, 248, .76);
+      font-size: 15.5px;
+      margin-bottom: 10px;
+    }
+
+    .legal-card ul {
+      margin: 6px 0 12px 20px;
+      color: rgba(226, 236, 248, .76);
+      font-size: 15.5px;
+    }
+
+    .legal-card li {
+      margin-bottom: 6px;
+    }
+
+    .legal-card strong {
+      color: #eef4fa;
+    }
+
+    .legal-card a {
+      color: #4ade80;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 22px;
+      padding: 10px 18px;
+      border-radius: 11px;
+      background: #4ade80;
+      color: #05140b !important;
+      text-decoration: none !important;
+      font-size: 14.5px;
+      font-weight: 600;
+    }
+
+    .back-link:hover { opacity: .9; }
+
+    .site-footer {
+      border-top: 1px solid rgba(255, 255, 255, .08);
+      padding: 28px 20px;
+      background: #04070a;
+    }
+
+    .footer-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+      font-size: 14.5px;
+      color: rgba(226, 236, 248, .62);
+    }
+
+    .footer-links { display: flex; gap: 20px; flex-wrap: wrap; }
+    .footer-links a:hover { color: #4ade80; }
+
+    @media (max-width: 600px) {
+      .nav-links { display: none; }
+      .page-title { font-size: 32px; }
+      .legal-card { padding: 24px 20px; border-radius: 18px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="pill">
+      <a href="index.html" class="logo" aria-label="JetCore Startseite">
+        <span class="logo-mark" aria-hidden="true">
+          <img src="assets/jetcore-logo.svg" alt="" width="512" height="512" />
+        </span>
+        <span>JetCore</span>
+      </a>
+      <nav class="nav-links" aria-label="Hauptnavigation">
+        <a href="index.html#apps" data-i18n="nav_apps">Apps</a>
+        <a href="index.html#principles" data-i18n="nav_principles">Prinzipien</a>
+        <a href="index.html#contact" data-i18n="nav_contact">Kontakt</a>
+        <a href="impressum.html" data-i18n="nav_imprint">Impressum</a>
+        <a href="datenschutz.html" data-i18n="nav_privacy">Datenschutz</a>
+      </nav>
+    </div>
+    <div class="lang-switch" role="group" aria-label="Language switcher">
+      <button type="button" class="lang-btn active" data-lang="de" aria-pressed="true">DE</button>
+      <button type="button" class="lang-btn" data-lang="en" aria-pressed="false">EN</button>
+    </div>
+  </header>
+
+  <main class="main-wrap" id="waterwoods">
+    <span id="wassertracker"></span>
+    <h1 class="page-title" data-i18n="page_title">Allgemeine Geschäftsbedingungen (AGB)</h1>
+    <p class="page-subtitle" data-i18n="page_subtitle">Waterwoods · Stand: Dezember 2026</p>
+
+    <div class="legal-card">
+      <div class="lang-notice" data-i18n="en_notice">
+        This English translation is provided for convenience. In case of doubt, the German version is legally binding.
+      </div>
+
+      <h2 data-i18n="h1">1. Geltungsbereich und Anbieter</h2>
+      <p data-i18n-html="p1_1">Diese Allgemeinen Geschäftsbedingungen (AGB) gelten für die Nutzung der mobilen Applikation <strong>Waterwoods</strong> (nachfolgend „App“), bereitgestellt von:</p>
+      <p data-i18n-html="p1_2">
+        <strong>JetCore</strong><br />
+        Inh. Jan Trauernicht-Isibor<br />
+        Lindenstr. 29<br />
+        26123 Oldenburg<br />
+        Deutschland<br />
+        E-Mail (Support): <a href="mailto:support@jetcore.de">support@jetcore.de</a><br />
+        E-Mail (Allgemein): <a href="mailto:contact@jetcore.de">contact@jetcore.de</a>
+      </p>
+      <p data-i18n="p1_3">Ergänzend gelten die jeweiligen Nutzungs- und Zahlungsbedingungen des App-Store-Betreibers (Google Play Store bzw. Apple App Store).</p>
+
+      <h2 data-i18n="h2">2. Leistungsbeschreibung &amp; kein Medizinprodukt</h2>
+      <p data-i18n="p2_1">Waterwoods dient der Erfassung und Visualisierung der täglichen Flüssigkeitsaufnahme (Trinktracker) in Verbindung mit einem virtuellen 3D-Baumhain, lokalen Trinkerinnerungen sowie der optionalen Anpassung täglicher Trinkziele auf Basis von Trainings- und Aktivitätsdaten.</p>
+      <p data-i18n-html="p2_2"><strong>Kein Medizinprodukt:</strong> Die App ist kein Medizinprodukt und bietet keine medizinische Beratung, Diagnose, Prävention oder Therapie. Die angezeigten Trinkziele, Empfehlungen und Aktivitätszuschläge sind unverbindliche allgemeine Richtwerte und ersetzen keinen ärztlichen Rat. Bei gesundheitlichen Fragen, Vorerkrankungen (z.&nbsp;B. Nieren- oder Herz-Kreislauf-Erkrankungen), Schwangerschaft oder Unsicherheiten wenden Sie sich bitte an eine Ärztin oder einen Arzt.</p>
+      <p data-i18n-html="p2_3"><strong>Lokale Datenspeicherung:</strong> Alle Trinkprotokolle, Einstellungen und Ihr 3D-Hain werden ausschließlich lokal auf Ihrem Endgerät gespeichert. Es existiert kein Benutzerkonto und keine Cloud-Synchronisation durch den Anbieter. Sie können Ihre Daten über die integrierte Exportfunktion (z.&nbsp;B. CSV/JSON) selbst sichern.</p>
+
+      <h2 data-i18n="h3">3. Basisversion, In-App-Kauf („Waterwoods Pro“) &amp; Zahlungsabwicklung</h2>
+      <p data-i18n="p3_1">Die Basisversion der App ist kostenlos nutzbar. Erweiterte Funktionen (z.&nbsp;B. zusätzliche Bauminseln, Baumarten und Samen im Rahmen von „Waterwoods Pro“) können über einen einmaligen In-App-Kauf („Lifetime“) freigeschaltet werden.</p>
+      <p data-i18n="p3_2">Der Kaufvertrag sowie die gesamte Zahlungsabwicklung erfolgen ausschließlich über den jeweiligen App-Store-Betreiber (Google Play Store bzw. Apple App Store) gemäß dessen Nutzungs- und Zahlungsbedingungen. Es gelten die im jeweiligen Store vor Kaufabschluss angezeigten Endpreise (Hinweis gemäß § 19 UStG: Es wird keine Umsatzsteuer ausgewiesen).</p>
+      <p data-i18n-html="p3_3"><strong>Bedeutung von „Lifetime“ &amp; Gerätewechsel:</strong> Mit dem einmaligen Lifetime-Kauf erhalten Sie ohne wiederkehrende Abonnementgebühren Zugang zu den enthaltenen Pro-Funktionen für die Dauer der Bereitstellung der App auf der jeweiligen Plattform. Der Kauf ist an das beim Kauf verwendete Store-Konto (Google-Konto bzw. Apple-ID) gebunden und kann bei Gerätewechsel oder Neuinstallation auf derselben Plattform über die Funktion „Käufe wiederherstellen“ erneut aktiviert werden. Eine plattformübergreifende Übertragung zwischen Android und iOS ist mangels eigenem Benutzerkonto technisch nicht möglich.</p>
+
+      <h2 data-i18n="h4">4. Widerrufsrecht und Erstattungen</h2>
+      <p data-i18n="p4_1">Da In-App-Käufe direkt über Google Play bzw. den Apple App Store abgewickelt werden, richten sich Widerruf, Stornierung und Rückerstattung nach den jeweiligen Richtlinien des Store-Betreibers:</p>
+      <ul>
+        <li data-i18n-html="p4_li1"><strong>Google Play:</strong> Anträge auf Rückerstattung können direkt über den Google Play Support gestellt werden.</li>
+        <li data-i18n-html="p4_li2"><strong>Apple App Store:</strong> Rückerstattungen erfolgen ausschließlich über Apple (<a href="https://reportaproblem.apple.com" target="_blank" rel="noopener noreferrer">reportaproblem.apple.com</a>).</li>
+      </ul>
+
+      <h2 data-i18n="h5">5. Optionale Schnittstellen &amp; Geräteberechtigungen</h2>
+      <ul>
+        <li data-i18n-html="p5_li1"><strong>Health Connect (Android) / Apple Health (iOS):</strong> Sofern Sie die App freiwillig verbinden, liest Waterwoods freigegebene Trainingsdaten lokal aus, um Ihr tägliches Trinkziel anzupassen, und schreibt protokollierte Getränke lokal in Ihren Gesundheitsdatenspeicher zurück. Es erfolgt keine Übertragung an Server des Anbieters.</li>
+        <li data-i18n-html="p5_li2"><strong>Aktivitätserkennung:</strong> Die optionale Aktivitätserkennung wird ausschließlich lokal auf dem Gerät für optionale Aufsteh-Erinnerungen genutzt (kein GPS- oder Standort-Tracking).</li>
+        <li data-i18n-html="p5_li3"><strong>Datenschutz:</strong> Weitere Informationen zur Datenverarbeitung finden Sie in unserer <a href="datenschutz.html#wassertracker">Datenschutzerklärung</a>.</li>
+      </ul>
+
+      <h2 data-i18n="h6">6. Nutzungsrechte und Urheberrecht</h2>
+      <p data-i18n="p6_1">Der Anbieter räumt Ihnen ein einfaches, nicht übertragbares, nicht unterlizenzierbares Recht ein, die App auf von Ihnen kontrollierten, kompatiblen Endgeräten für private Zwecke zu nutzen. Sämtliche Urheber- und Schutzrechte an Programmcode, 3D-Modellen, Grafiken, Texten, Animationen (einschließlich des Maskottchens) und Marken verbleiben vollständig beim Anbieter. Eine Dekompilierung, Vervielfältigung oder kommerzielle Weiterverbreitung ohne vorherige Zustimmung ist unzulässig, soweit gesetzlich nicht ausdrücklich erlaubt.</p>
+
+      <h2 data-i18n="h7">7. Verfügbarkeit und Haftung</h2>
+      <p data-i18n="p7_1">Der Anbieter haftet unbeschränkt für Schäden aus der Verletzung des Lebens, des Körpers oder der Gesundheit sowie bei Vorsatz, grober Fahrlässigkeit und nach den Vorschriften des Produkthaftungsgesetzes.</p>
+      <p data-i18n="p7_2">Bei leicht fahrlässiger Verletzung einer wesentlichen Vertragspflicht (Kardinalpflicht – also einer Pflicht, deren Erfüllung die ordnungsgemäße Durchführung des Vertrags überhaupt erst ermöglicht und auf deren Einhaltung Sie regelmäßig vertrauen dürfen) ist die Haftung auf den vertragstypischen, vorhersehbaren Schaden begrenzt. Im Übrigen ist die Haftung bei leichter Fahrlässigkeit ausgeschlossen.</p>
+      <p data-i18n="p7_3">Für den Verlust lokal gespeicherter Daten infolge von Geräteverlust, Gerätedefekt, App-Deinstallation oder fehlendem eigenem Backup übernimmt der Anbieter keine Haftung, soweit der Schaden durch zumutbare Datensicherung hätte vermieden werden können.</p>
+
+      <h2 data-i18n="h8">8. Weiterentwicklung der App und Änderungen dieser AGB</h2>
+      <p data-i18n="p8_1">Der Anbieter ist berechtigt, die App technisch weiterzuentwickeln, Fehler zu beheben, neue Funktionen hinzuzufügen oder aus technischen bzw. rechtlichen Gründen Anpassungen vorzunehmen, sofern der wesentliche Leistungsumfang entgeltlich erworbener Funktionen erhalten bleibt.</p>
+      <p data-i18n="p8_2">Änderungen dieser AGB gelten für bestehende Nutzungsverhältnisse nur mit Ihrer Zustimmung oder soweit sie zwingend aufgrund gesetzlicher Änderungen erforderlich sind; über Änderungen werden Sie rechtzeitig über die App oder diese Website informiert.</p>
+
+      <h2 data-i18n="h9">9. Schlussbestimmungen</h2>
+      <p data-i18n="p9_1">Es gilt das Recht der Bundesrepublik Deutschland unter Ausschluss des UN-Kaufrechts. Sind Sie Verbraucher mit gewöhnlichem Aufenthalt in einem anderen Staat, bleiben zwingende Verbraucherschutzvorschriften dieses Staates unberührt. Sollten einzelne Bestimmungen dieser AGB unwirksam sein oder werden, bleibt die Wirksamkeit der übrigen Bestimmungen unberührt.</p>
+
+      <a href="index.html" class="back-link" data-i18n="back_home">&larr; Zurück zur Startseite</a>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <span>&copy; 2026 <strong>JetCore</strong> &middot; jetcore.de</span>
+      <div class="footer-links">
+        <a href="impressum.html" data-i18n="footer_imprint">Impressum</a>
+        <a href="datenschutz.html" data-i18n="footer_privacy">Datenschutzerklärung</a>
+        <a href="agb.html" aria-current="page" data-i18n="footer_terms">AGB</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (() => {
+      const LANG_STORAGE_KEY = 'jetcore-lang';
+      const langBtns = Array.from(document.querySelectorAll('.lang-btn'));
+
+      const I18N = {
+        de: {
+          title: 'AGB – Waterwoods | JetCore',
+          nav_apps: 'Apps',
+          nav_principles: 'Prinzipien',
+          nav_contact: 'Kontakt',
+          nav_imprint: 'Impressum',
+          nav_privacy: 'Datenschutz',
+          page_title: 'Allgemeine Geschäftsbedingungen (AGB)',
+          page_subtitle: 'Waterwoods · Stand: Dezember 2026',
+          en_notice: '',
+          h1: '1. Geltungsbereich und Anbieter',
+          p1_1: 'Diese Allgemeinen Geschäftsbedingungen (AGB) gelten für die Nutzung der mobilen Applikation <strong>Waterwoods</strong> (nachfolgend „App“), bereitgestellt von:',
+          p1_2: '<strong>JetCore</strong><br />Inh. Jan Trauernicht-Isibor<br />Lindenstr. 29<br />26123 Oldenburg<br />Deutschland<br />E-Mail (Support): <a href="mailto:support@jetcore.de">support@jetcore.de</a><br />E-Mail (Allgemein): <a href="mailto:contact@jetcore.de">contact@jetcore.de</a>',
+          p1_3: 'Ergänzend gelten die jeweiligen Nutzungs- und Zahlungsbedingungen des App-Store-Betreibers (Google Play Store bzw. Apple App Store).',
+          h2: '2. Leistungsbeschreibung & kein Medizinprodukt',
+          p2_1: 'Waterwoods dient der Erfassung und Visualisierung der täglichen Flüssigkeitsaufnahme (Trinktracker) in Verbindung mit einem virtuellen 3D-Baumhain, lokalen Trinkerinnerungen sowie der optionalen Anpassung täglicher Trinkziele auf Basis von Trainings- und Aktivitätsdaten.',
+          p2_2: '<strong>Kein Medizinprodukt:</strong> Die App ist kein Medizinprodukt und bietet keine medizinische Beratung, Diagnose, Prävention oder Therapie. Die angezeigten Trinkziele, Empfehlungen und Aktivitätszuschläge sind unverbindliche allgemeine Richtwerte und ersetzen keinen ärztlichen Rat. Bei gesundheitlichen Fragen, Vorerkrankungen (z.&nbsp;B. Nieren- oder Herz-Kreislauf-Erkrankungen), Schwangerschaft oder Unsicherheiten wenden Sie sich bitte an eine Ärztin oder einen Arzt.',
+          p2_3: '<strong>Lokale Datenspeicherung:</strong> Alle Trinkprotokolle, Einstellungen und Ihr 3D-Hain werden ausschließlich lokal auf Ihrem Endgerät gespeichert. Es existiert kein Benutzerkonto und keine Cloud-Synchronisation durch den Anbieter. Sie können Ihre Daten über die integrierte Exportfunktion (z.&nbsp;B. CSV/JSON) selbst sichern.',
+          h3: '3. Basisversion, In-App-Kauf („Waterwoods Pro“) & Zahlungsabwicklung',
+          p3_1: 'Die Basisversion der App ist kostenlos nutzbar. Erweiterte Funktionen (z.&nbsp;B. zusätzliche Bauminseln, Baumarten und Samen im Rahmen von „Waterwoods Pro“) können über einen einmaligen In-App-Kauf („Lifetime“) freigeschaltet werden.',
+          p3_2: 'Der Kaufvertrag sowie die gesamte Zahlungsabwicklung erfolgen ausschließlich über den jeweiligen App-Store-Betreiber (Google Play Store bzw. Apple App Store) gemäß dessen Nutzungs- und Zahlungsbedingungen. Es gelten die im jeweiligen Store vor Kaufabschluss angezeigten Endpreise (Hinweis gemäß § 19 UStG: Es wird keine Umsatzsteuer ausgewiesen).',
+          p3_3: '<strong>Bedeutung von „Lifetime“ &amp; Gerätewechsel:</strong> Mit dem einmaligen Lifetime-Kauf erhalten Sie ohne wiederkehrende Abonnementgebühren Zugang zu den enthaltenen Pro-Funktionen für die Dauer der Bereitstellung der App auf der jeweiligen Plattform. Der Kauf ist an das beim Kauf verwendete Store-Konto (Google-Konto bzw. Apple-ID) gebunden und kann bei Gerätewechsel oder Neuinstallation auf derselben Plattform über die Funktion „Käufe wiederherstellen“ erneut aktiviert werden. Eine plattformübergreifende Übertragung zwischen Android und iOS ist mangels eigenem Benutzerkonto technisch nicht möglich.',
+          h4: '4. Widerrufsrecht und Erstattungen',
+          p4_1: 'Da In-App-Käufe direkt über Google Play bzw. den Apple App Store abgewickelt werden, richten sich Widerruf, Stornierung und Rückerstattung nach den jeweiligen Richtlinien des Store-Betreibers:',
+          p4_li1: '<strong>Google Play:</strong> Anträge auf Rückerstattung können direkt über den Google Play Support gestellt werden.',
+          p4_li2: '<strong>Apple App Store:</strong> Rückerstattungen erfolgen ausschließlich über Apple (<a href="https://reportaproblem.apple.com" target="_blank" rel="noopener noreferrer">reportaproblem.apple.com</a>).',
+          h5: '5. Optionale Schnittstellen & Geräteberechtigungen',
+          p5_li1: '<strong>Health Connect (Android) / Apple Health (iOS):</strong> Sofern Sie die App freiwillig verbinden, liest Waterwoods freigegebene Trainingsdaten lokal aus, um Ihr tägliches Trinkziel anzupassen, und schreibt protokollierte Getränke lokal in Ihren Gesundheitsdatenspeicher zurück. Es erfolgt keine Übertragung an Server des Anbieters.',
+          p5_li2: '<strong>Aktivitätserkennung:</strong> Die optionale Aktivitätserkennung wird ausschließlich lokal auf dem Gerät für optionale Aufsteh-Erinnerungen genutzt (kein GPS- oder Standort-Tracking).',
+          p5_li3: '<strong>Datenschutz:</strong> Weitere Informationen zur Datenverarbeitung finden Sie in unserer <a href="datenschutz.html#wassertracker">Datenschutzerklärung</a>.',
+          h6: '6. Nutzungsrechte und Urheberrecht',
+          p6_1: 'Der Anbieter räumt Ihnen ein einfaches, nicht übertragbares, nicht unterlizenzierbares Recht ein, die App auf von Ihnen kontrollierten, kompatiblen Endgeräten für private Zwecke zu nutzen. Sämtliche Urheber- und Schutzrechte an Programmcode, 3D-Modellen, Grafiken, Texten, Animationen (einschließlich des Maskottchens) und Marken verbleiben vollständig beim Anbieter. Eine Dekompilierung, Vervielfältigung oder kommerzielle Weiterverbreitung ohne vorherige Zustimmung ist unzulässig, soweit gesetzlich nicht ausdrücklich erlaubt.',
+          h7: '7. Verfügbarkeit und Haftung',
+          p7_1: 'Der Anbieter haftet unbeschränkt für Schäden aus der Verletzung des Lebens, des Körpers oder der Gesundheit sowie bei Vorsatz, grober Fahrlässigkeit und nach den Vorschriften des Produkthaftungsgesetzes.',
+          p7_2: 'Bei leicht fahrlässiger Verletzung einer wesentlichen Vertragspflicht (Kardinalpflicht – also einer Pflicht, deren Erfüllung die ordnungsgemäße Durchführung des Vertrags überhaupt erst ermöglicht und auf deren Einhaltung Sie regelmäßig vertrauen dürfen) ist die Haftung auf den vertragstypischen, vorhersehbaren Schaden begrenzt. Im Übrigen ist die Haftung bei leichter Fahrlässigkeit ausgeschlossen.',
+          p7_3: 'Für den Verlust lokal gespeicherter Daten infolge von Geräteverlust, Gerätedefekt, App-Deinstallation oder fehlendem eigenem Backup übernimmt der Anbieter keine Haftung, soweit der Schaden durch zumutbare Datensicherung hätte vermieden werden können.',
+          h8: '8. Weiterentwicklung der App und Änderungen dieser AGB',
+          p8_1: 'Der Anbieter ist berechtigt, die App technisch weiterzuentwickeln, Fehler zu beheben, neue Funktionen hinzuzufügen oder aus technischen bzw. rechtlichen Gründen Anpassungen vorzunehmen, sofern der wesentliche Leistungsumfang entgeltlich erworbener Funktionen erhalten bleibt.',
+          p8_2: 'Änderungen dieser AGB gelten für bestehende Nutzungsverhältnisse nur mit Ihrer Zustimmung oder soweit sie zwingend aufgrund gesetzlicher Änderungen erforderlich sind; über Änderungen werden Sie rechtzeitig über die App oder diese Website informiert.',
+          h9: '9. Schlussbestimmungen',
+          p9_1: 'Es gilt das Recht der Bundesrepublik Deutschland unter Ausschluss des UN-Kaufrechts. Sind Sie Verbraucher mit gewöhnlichem Aufenthalt in einem anderen Staat, bleiben zwingende Verbraucherschutzvorschriften dieses Staates unberührt. Sollten einzelne Bestimmungen dieser AGB unwirksam sein oder werden, bleibt die Wirksamkeit der übrigen Bestimmungen unberührt.',
+          back_home: '← Zurück zur Startseite',
+          footer_imprint: 'Impressum',
+          footer_privacy: 'Datenschutzerklärung',
+          footer_terms: 'AGB'
+        },
+        en: {
+          title: 'Terms of Use – Waterwoods | JetCore',
+          nav_apps: 'Apps',
+          nav_principles: 'Principles',
+          nav_contact: 'Contact',
+          nav_imprint: 'Imprint',
+          nav_privacy: 'Privacy',
+          page_title: 'Terms of Use',
+          page_subtitle: 'Waterwoods · Last updated: December 2026',
+          en_notice: 'This English translation is provided for convenience. In case of doubt, the German version is legally binding.',
+          h1: '1. Scope and Provider',
+          p1_1: 'These Terms of Use apply to the use of the mobile application <strong>Waterwoods</strong> (hereinafter "App"), provided by:',
+          p1_2: '<strong>JetCore</strong><br />Owner: Jan Trauernicht-Isibor<br />Lindenstr. 29<br />26123 Oldenburg<br />Germany<br />Email (Support): <a href="mailto:support@jetcore.de">support@jetcore.de</a><br />Email (General): <a href="mailto:contact@jetcore.de">contact@jetcore.de</a>',
+          p1_3: 'In addition, the terms of use and payment terms of the respective app store operator (Google Play Store or Apple App Store) apply.',
+          h2: '2. Scope of Service & Not a Medical Device',
+          p2_1: 'Waterwoods is designed to log and visualize daily fluid intake (hydration tracking) together with a virtual 3D tree grove, local hydration reminders, and optional adjustments to daily hydration goals based on workout and activity data.',
+          p2_2: '<strong>Not a Medical Device:</strong> The App is not a medical device and does not provide medical advice, diagnosis, prevention, or treatment. Displayed hydration goals, recommendations, and activity adjustments are non-binding general guidelines and do not replace professional medical advice. If you have health questions, pre-existing conditions (e.g., kidney or cardiovascular disease), are pregnant, or have any doubts, please consult a physician.',
+          p2_3: '<strong>Local Data Storage:</strong> All hydration logs, settings, and your 3D grove are stored exclusively locally on your device. There is no user account and no cloud synchronization operated by the provider. You can back up your data yourself using the built-in export feature (e.g., CSV/JSON).',
+          h3: '3. Free Version, In-App Purchase ("Waterwoods Pro") & Payment',
+          p3_1: 'The basic version of the App is free to use. Extended features (e.g., additional tree islands, tree species, and seeds under "Waterwoods Pro") can be unlocked via a one-time in-app purchase ("Lifetime").',
+          p3_2: 'The purchase contract and all payment processing are handled exclusively by the respective app store operator (Google Play Store or Apple App Store) under their terms of use and payment terms. The final prices displayed in the respective store prior to purchase apply (VAT notice pursuant to § 19 UStG: no German VAT is charged under the small business regulation).',
+          p3_3: '<strong>Meaning of "Lifetime" &amp; Changing Devices:</strong> The one-time Lifetime purchase grants you access to the included Pro features without recurring subscription fees for the duration the App is made available on the respective platform. The purchase is tied to the store account used at the time of purchase (Google account or Apple ID) and can be restored on the same platform after changing devices or reinstalling via "Restore Purchases". Cross-platform transfer between Android and iOS is technically not possible because there is no proprietary user account.',
+          h4: '4. Right of Withdrawal and Refunds',
+          p4_1: 'Because in-app purchases are processed directly through Google Play or the Apple App Store, withdrawals, cancellations, and refunds are governed by the respective store operator\'s policies:',
+          p4_li1: '<strong>Google Play:</strong> Refund requests can be submitted directly through Google Play Support.',
+          p4_li2: '<strong>Apple App Store:</strong> Refunds are handled exclusively by Apple (<a href="https://reportaproblem.apple.com" target="_blank" rel="noopener noreferrer">reportaproblem.apple.com</a>).',
+          h5: '5. Optional Integrations & Device Permissions',
+          p5_li1: '<strong>Health Connect (Android) / Apple Health (iOS):</strong> If you voluntarily connect the App, Waterwoods reads authorized workout sessions locally to adjust your daily hydration goal and writes logged drinks locally back to your health data store. No health data is transmitted to provider servers.',
+          p5_li2: '<strong>Activity Recognition:</strong> Optional activity recognition is used exclusively on-device for optional stand-up reminders (no GPS or location tracking).',
+          p5_li3: '<strong>Privacy:</strong> Further details on data processing can be found in our <a href="datenschutz.html#wassertracker">Privacy Policy</a>.',
+          h6: '6. License and Copyright',
+          p6_1: 'The provider grants you a simple, non-transferable, non-sublicensable license to use the App on compatible devices controlled by you for private purposes. All copyrights and intellectual property rights in the source code, 3D models, graphics, texts, animations (including the mascot), and trademarks remain exclusively with the provider. Decompilation, reproduction, or commercial redistribution without prior consent is prohibited unless expressly permitted by law.',
+          h7: '7. Availability and Liability',
+          p7_1: 'The provider is liable without limitation for damages resulting from injury to life, body, or health, as well as in cases of intent, gross negligence, and under the German Product Liability Act.',
+          p7_2: 'In the event of slightly negligent breach of a material contractual obligation (cardinal obligation—an obligation whose fulfillment is essential for the proper execution of the contract and on whose observance you may regularly rely), liability is limited to the foreseeable damage typical for the contract. Otherwise, liability for slight negligence is excluded.',
+          p7_3: 'The provider assumes no liability for the loss of locally stored data resulting from device loss, hardware failure, app uninstallation, or lack of a personal backup, insofar as the damage could have been avoided through reasonable data backup.',
+          h8: '8. App Updates and Changes to These Terms',
+          p8_1: 'The provider may technically develop the App, fix bugs, add new features, or make adjustments for technical or legal reasons, provided that the essential scope of paid features is preserved.',
+          p8_2: 'Changes to these Terms of Use apply to existing users only with your consent or insofar as they are strictly required due to legal changes; you will be notified in good time via the App or this website.',
+          h9: '9. Final Provisions',
+          p9_1: 'The laws of the Federal Republic of Germany apply, excluding the UN Convention on Contracts for the International Sale of Goods (CISG). If you are a consumer habitually resident in another country, mandatory consumer protection provisions of that country remain unaffected. Should individual provisions of these Terms be or become invalid, the validity of the remaining provisions remains unaffected.',
+          back_home: '← Back to Home',
+          footer_imprint: 'Imprint',
+          footer_privacy: 'Privacy Policy',
+          footer_terms: 'Terms'
+        }
+      };
+
+      function detectInitialLang() {
+        try {
+          const saved = window.localStorage.getItem(LANG_STORAGE_KEY);
+          if (saved === 'de' || saved === 'en') return saved;
+        } catch (_) {}
+        const langs = Array.isArray(navigator.languages) && navigator.languages.length
+          ? navigator.languages
+          : [navigator.language || ''];
+        for (const l of langs) {
+          const code = String(l || '').toLowerCase();
+          if (code.startsWith('de')) return 'de';
+          if (code.startsWith('en')) return 'en';
+        }
+        return 'en';
+      }
+
+      function applyLang(lang, persist = false) {
+        const currentLang = lang === 'en' ? 'en' : 'de';
+        const dict = I18N[currentLang];
+        document.documentElement.lang = currentLang;
+        document.title = dict.title;
+
+        document.querySelectorAll('[data-i18n]').forEach((el) => {
+          const key = el.getAttribute('data-i18n');
+          if (key in dict) el.textContent = dict[key];
+        });
+
+        document.querySelectorAll('[data-i18n-html]').forEach((el) => {
+          const key = el.getAttribute('data-i18n-html');
+          if (key in dict) el.innerHTML = dict[key];
+        });
+
+        langBtns.forEach((b) => {
+          const active = b.dataset.lang === currentLang;
+          b.classList.toggle('active', active);
+          b.setAttribute('aria-pressed', active ? 'true' : 'false');
+        });
+
+        if (persist) {
+          try {
+            window.localStorage.setItem(LANG_STORAGE_KEY, currentLang);
+          } catch (_) {}
+        }
+      }
+
+      langBtns.forEach((b) => b.addEventListener('click', () => applyLang(b.dataset.lang, true)));
+      applyLang(detectInitialLang());
+    })();
+  </script>
+</body>
+</html>
